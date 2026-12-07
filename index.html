@@ -2786,7 +2786,7 @@ our range frameworks provide a fully compliant way to source all of your caterin
 <!-- The existing Event node /events/national-school-meals-week-2026: title, body, field_start_date, field_end_date, field_images, field_attachment.
      Proposal: add the existing paragraphs field (field_content) to the Event type. The downloads paragraphs below replace the plain field_attachment list.
      It has its own header and a back link to the NSMW Overview, and no NSMW page-list: next year it is archived and the Overview features NSMW 2027. -->
-<section class="view view--campaign" data-view="nsmw-2026" hidden>
+<section class="view view--campaign" data-view="nsmw-2026" data-search-scope hidden>
   <!-- Event node fields (not a paragraph): title, field_start_date, field_end_date, field_images, body summary -->
   <div class="band header-band" style="margin-top:28px">
     <div class="wrap hero">
@@ -2808,7 +2808,7 @@ our range frameworks provide a fully compliant way to source all of your caterin
 
   <!-- Event node body field (formatted text, not a paragraph) -->
   <div class="band bg-white">
-    <div class="wrap section">
+    <div class="wrap section" style="padding-bottom:40px">
       <div class="split" style="align-items:start">
         <div>
           <p class="eyebrow">What&rsquo;s in store</p>
@@ -2830,6 +2830,16 @@ our range frameworks provide a fully compliant way to source all of your caterin
           </div>
         </div>
       </div>
+      <!-- Resource search: the same search and language filter as on Resources, filtering both downloads areas below together (title, file type, language, group and section heading). Scoped to this Event node page. In Drupal: the same small JS filter over the rendered download_item paragraphs (see DRUPAL-MAPPING.md T16). -->
+      <div class="dir-tools dir-tools--resources" data-search-items=".paragraph--download_item" data-search-match="words" data-search-noun="resource" data-search-nouns="resources" data-search-groups="downloads">
+        <div class="dir-filters">
+          <label class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="res-search-2026" placeholder="Search NSMW 2026 resources" aria-label="Search NSMW 2026 resources" autocomplete="off"></label>
+          <!-- Language filter: download_item.field_language (en, cy). Toggle buttons, one pressed at a time; combines with the search. -->
+          <div class="seg" role="group" aria-label="Language" data-search-filter="lang"><button type="button" aria-pressed="true" data-value="">All</button><button type="button" aria-pressed="false" data-value="en"><abbr title="English">EN</abbr></button><button type="button" aria-pressed="false" data-value="cy"><abbr title="Welsh">CY</abbr></button></div>
+        </div>
+        <p class="dir-count" id="res-count-2026" aria-live="polite">36 resources</p>
+      </div>
+      <p class="dir-empty" id="res-empty-2026" hidden>No resources match your search. <button type="button" class="dir-clear" data-search-clear>Clear search</button></p>
     </div>
   </div>
 
@@ -3425,7 +3435,7 @@ our range frameworks provide a fully compliant way to source all of your caterin
     if (e.target.closest("[data-close]") || e.target === bioDialog) bioDialog.close();
   });
 
-  // directory search: one per .dir-tools (each exhibitor edition, NSMW resources).
+  // directory search: one per .dir-tools (each exhibitor edition, NSMW Resources, NSMW 2026 downloads).
   // Start from the .dir-tools and go up to its own [data-search-scope], because a class such as
   // .paragraph--board_committee matches several blocks. Options come from data attributes on .dir-tools;
   // the defaults are the exhibitor behaviour ("144 exhibitors", "12 of 144 exhibitors", phrase match).
