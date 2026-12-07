@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: colour, type and spacing tokens copied from the live tsfp_theme style.css. Floating pill header, pink-to-white gradient bands
-   with 40px top radius, 32px rounded cards, Nunito 900 headings, Poppins body, orange pill CTAs. Single light theme (the brand has no dark mode).
+   with 40px top radius on content sections only (page headers never use the gradient: they sit on white), 32px rounded cards, Nunito 900 headings, Poppins body, orange pill CTAs. Single light theme (the brand has no dark mode).
    New components not seen on the live site: section tabs, stat tiles, status chips, contact cards, album cards. */
 :root {
   color-scheme: light;
@@ -153,7 +153,8 @@ h3 { font-size: var(--h5); line-height: 1.3; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- sections ---------- */
-.gradient-band { background: var(--gradient); border-radius: var(--radius-band) var(--radius-band) 0 0; }
+/* page headers (edition heroes, NSMW section header, past shows, NSMW 2026, Makeover) sit on the page background: never the pink gradient */
+.header-band { background: var(--role-bg-primary); }
 .section { padding-block: var(--section-v); }
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 36px; }
 .split { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
@@ -430,11 +431,29 @@ h3 { font-size: var(--h5); line-height: 1.3; }
 @media (min-width: 700px) { .lb-figure { padding: 32px 88px 0; } .lb-img { max-height: calc(100dvh - 190px); } }
 @media (prefers-reduced-motion: reduce) { .gallery-thumb img, .dl-go svg { transition: none; } }
 /* ---------- NSMW section (Overview, Get involved, Resources tabs) and its child pages ---------- */
-/* section menu: a menu block under the shared header, styled like the Show's tabs; three items fit in one row at 375px */
-.subnav--section { margin: 40px 0 0; gap: 24px; }
-.subnav--section a { font-size: 15px; }
-.hero:has(> .subnav--section) { padding-bottom: 0; }
-.view > .band.gradient-band:first-child:has(.subnav--section) + .band > .wrap.section { border-top: 0; padding-top: 56px; }
+/* shared header: paragraph membership_hero (existing type). Mirrors the live _membership_hero.scss and the hero() mixin:
+   flex row, 80px gap, two equal columns, stacked under $screen-sm (768px). No background field: it sits on white. */
+:root { --plum-200: #E5ABC6; } /* $plum-200 from tsfp_theme tokens/_colors.scss (page-list pills) */
+.paragraph--membership_hero .hero-wrapper { display: flex; gap: 80px; justify-content: space-between; }
+.paragraph--membership_hero .hero-content { min-width: 0; flex: 1 1 0%; }
+.paragraph--membership_hero .field--name-field-subtitle { color: var(--role-text-accent); font-family: var(--font-heading); text-transform: uppercase; font-size: var(--preheading); font-weight: 700; margin: 0 0 16px; line-height: 1.2; letter-spacing: .05em; }
+.paragraph--membership_hero .field--name-field-title { font-size: var(--h1); font-family: var(--font-heading); line-height: 1.2; font-weight: 900; margin: 0 0 16px; color: var(--role-text-brand-dark); padding-top: 16px; }
+.paragraph--membership_hero .field--name-field-text { font-size: var(--content); line-height: 1.5; color: var(--role-text-secondary); margin-bottom: 32px; }
+.paragraph--membership_hero .field--name-field-text p { margin: 0; }
+.paragraph--membership_hero .hero-media { width: 100%; }
+.paragraph--membership_hero .field--name-field-image { border-radius: var(--radius-card); width: 100%; background-color: var(--role-bg-primary); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+.paragraph--membership_hero .field--name-field-image img { border-radius: var(--radius-card); display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.paragraph--membership_hero .page-list { margin-top: 24px; }
+.paragraph--membership_hero .page-list .view-content { display: flex; gap: 12px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.paragraph--membership_hero .page-list .views-row a { padding: 8px 20px; border-radius: 99px; color: var(--plum-200); border: 1px solid var(--plum-200); text-decoration: none; display: inline-block; }
+.paragraph--membership_hero .page-list .active a { color: var(--role-text-brand); border: 1px solid var(--role-border-brand); }
+@media (min-width: 769px) { .paragraph--membership_hero .hero-media { flex: 1 1 0%; min-width: 0; } }
+@media (max-width: 768px) {
+  .paragraph--membership_hero .hero-wrapper { flex-direction: column; gap: 24px; }
+  .paragraph--membership_hero .field--name-field-title { padding-top: 0; }
+}
+.hero:has(> .paragraph--membership_hero) { padding-bottom: 0; }
+.view > .band.header-band:first-child:has(.paragraph--membership_hero) + .band > .wrap.section { border-top: 0; padding-top: 56px; }
 /* Overview: the "How to get involved" teaser has four audience cards */
 .nsmw-teaser .features { max-width: none; }
 @media (min-width: 768px) { .nsmw-teaser .features { grid-template-columns: repeat(2, 1fr); } }
@@ -585,7 +604,7 @@ button.session-speaker:hover { border-color: var(--role-border-accent); }
 .view.is-entering { animation: view-in .32s var(--ease-out) both; }
 /* NSMW tabs share one header: only the content under the tabs fades in on a tab switch */
 .view--nsmw-section.is-entering { animation: none; }
-.view--nsmw-section.is-entering > :not(.gradient-band) { animation: view-in .32s var(--ease-out) both; }
+.view--nsmw-section.is-entering > :not(.header-band) { animation: view-in .32s var(--ease-out) both; }
 
 /* 2. FAQ: answers slide open (browsers without ::details-content open instantly, as before) */
 .faq details { interpolate-size: allow-keywords; }
@@ -704,7 +723,7 @@ button.session-speaker:hover { border-color: var(--role-border-accent); }
      title, field_subtitle (new instance) or field_term_events (eyebrow), field_start_date, field_end_date, field_location, field_abstract (lede),
      field_event_book_your_place and field_are_you_an_exhibitor (buttons), field_images (logo). The tab nav below is a menu across the 4 pages. -->
 <div class="show-shell" id="shell-2027" data-edition="2027">
-  <div class="band gradient-band" style="margin-top:28px">
+  <div class="band header-band" style="margin-top:28px">
     <div class="wrap hero">
       <div class="split">
         <div>
@@ -737,7 +756,7 @@ button.session-speaker:hover { border-color: var(--role-border-accent); }
      (field_gallery_link) and a link to the current Show; booking tabs and calls to action are hidden.
      Programme, Speakers and Exhibitors tabs only show when those paragraphs are filled. -->
 <div class="show-shell" id="shell-2026" data-edition="2026" hidden>
-  <div class="band gradient-band" style="margin-top:28px">
+  <div class="band header-band" style="margin-top:28px">
     <div class="wrap hero">
       <div class="split">
         <div>
@@ -1486,7 +1505,7 @@ our range frameworks provide a fully compliant way to source all of your caterin
 <!-- ================= PAGE: PAST SHOWS (standalone, outside the edition tabs) ================= -->
 <!-- A plain page (a views page of event nodes with a start date before today, newest first), not part of any edition, so it has no edition hero or tabs. -->
 <section class="view view--page" data-view="past" hidden>
-  <div class="band gradient-band" style="margin-top:28px">
+  <div class="band header-band" style="margin-top:28px">
     <div class="wrap hero">
       <a class="back-link" href="#show"><svg aria-hidden="true"><use href="#i-left"/></svg>The School Food People Show &amp; Forum</a>
       <p class="eyebrow">Show &amp; Forum archive</p>
@@ -1990,20 +2009,31 @@ our range frameworks provide a fully compliant way to source all of your caterin
 </section>
 
 
-<!-- ================= NSMW SECTION: 3 tabs (Overview, Get involved, Resources) sharing one header block and one menu block ================= -->
+<!-- ================= NSMW SECTION: 3 tabs (Overview, Get involved, Resources) sharing one membership_hero header with its page-list ================= -->
 <!-- ================= PAGE: NATIONAL SCHOOL MEALS WEEK, OVERVIEW TAB (basic page) ================= -->
 <!-- A basic page (landing page) built from field_content paragraphs, at /national-school-meals-week. The yearly pages are Event nodes (see #nsmw-2026). -->
 <section class="view view--nsmw-section" data-view="nsmw" hidden>
-  <!-- Block: NSMW section header. One custom block (block_content type basic: body only today, or add field_subtitle, field_title, field_text) placed in the header region of the three NSMW section pages:
-       Overview, Get involved and Resources. It is identical on all three; each node's own title is hidden here and shows as the h2 at the top of its content. -->
-  <div class="band gradient-band" style="margin-top:28px">
+  <!-- Paragraph: membership_hero (existing type, as on membership_page via field_membership_page_hero) · fields: field_subtitle, field_title, field_text, field_buttons (empty here), field_image.
+       Identical on Overview, Get involved and Resources (placement on the page nodes: see DRUPAL-MAPPING.md 2c). No background field: it sits on white, never the pink gradient.
+       Page-list: a view block of the three NSMW pages (like membership_page_hero_list, which lists membership_page nodes); the current page's row gets the class active
+       (as tsfp_theme_preprocess_views_view_unformatted does today); the prototype also sets aria-current. Each node's own title is hidden here and shows as the h2 in its content. -->
+  <div class="band header-band" style="margin-top:28px">
     <div class="wrap hero">
-      <p class="eyebrow">Campaign</p>
-      <h1>National School Meals Week</h1>
-      <div class="prose lede"><p>Every November, schools and caterers across the UK celebrate school meals and the people who cook them.</p></div>
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week, 3 items) placed directly under the section header on the same three pages;
-           the active trail marks the current item with aria-current. The 2026 Event page and the Makeover Competition page do not show it. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw" aria-current="page">Overview</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources">Resources</a></nav>
+      <article class="paragraph paragraph--membership_hero">
+        <div class="hero-wrapper">
+          <div class="hero-content">
+            <p class="field--name-field-subtitle">Campaign</p>
+            <h1 class="field--name-field-title">National School Meals Week</h1>
+            <div class="field--name-field-text"><p>Every November, schools and caterers across the UK celebrate school meals and the people who cook them.</p></div>
+          </div>
+          <div class="hero-media">
+            <div class="field--name-field-image"><img src="img/nsmw/nsmw-2024-c.webp" alt="Pupils at an NSMW event in Parliament holding a #TheGreatSchoolLunch selfie frame in front of a LACA banner" width="795" height="530"></div>
+          </div>
+        </div>
+        <div class="page-list">
+          <nav class="view-nsmw-page-list" aria-label="National School Meals Week"><ul class="view-content"><li class="views-row active"><a href="#nsmw" aria-current="page">Overview</a></li><li class="views-row"><a href="#nsmw-get-involved">Get involved</a></li><li class="views-row"><a href="#nsmw-resources">Resources</a></li></ul></nav>
+        </div>
+      </article>
     </div>
   </div>
 
@@ -2215,16 +2245,27 @@ our range frameworks provide a fully compliant way to source all of your caterin
 <!-- ================= PAGE: NSMW GET INVOLVED TAB (basic page) ================= -->
 <!-- Basic page /national-school-meals-week/get-involved. Replaces the old Get involved page and the three Zones pages (one section per audience). -->
 <section class="view view--nsmw-section" data-view="nsmw-get-involved" hidden>
-  <!-- Block: NSMW section header. One custom block (block_content type basic: body only today, or add field_subtitle, field_title, field_text) placed in the header region of the three NSMW section pages:
-       Overview, Get involved and Resources. It is identical on all three; each node's own title is hidden here and shows as the h2 at the top of its content. -->
-  <div class="band gradient-band" style="margin-top:28px">
+  <!-- Paragraph: membership_hero (existing type, as on membership_page via field_membership_page_hero) · fields: field_subtitle, field_title, field_text, field_buttons (empty here), field_image.
+       Identical on Overview, Get involved and Resources (placement on the page nodes: see DRUPAL-MAPPING.md 2c). No background field: it sits on white, never the pink gradient.
+       Page-list: a view block of the three NSMW pages (like membership_page_hero_list, which lists membership_page nodes); the current page's row gets the class active
+       (as tsfp_theme_preprocess_views_view_unformatted does today); the prototype also sets aria-current. Each node's own title is hidden here and shows as the h2 in its content. -->
+  <div class="band header-band" style="margin-top:28px">
     <div class="wrap hero">
-      <p class="eyebrow">Campaign</p>
-      <h1>National School Meals Week</h1>
-      <div class="prose lede"><p>Every November, schools and caterers across the UK celebrate school meals and the people who cook them.</p></div>
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week, 3 items) placed directly under the section header on the same three pages;
-           the active trail marks the current item with aria-current. The 2026 Event page and the Makeover Competition page do not show it. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-get-involved" aria-current="page">Get involved</a><a href="#nsmw-resources">Resources</a></nav>
+      <article class="paragraph paragraph--membership_hero">
+        <div class="hero-wrapper">
+          <div class="hero-content">
+            <p class="field--name-field-subtitle">Campaign</p>
+            <h1 class="field--name-field-title">National School Meals Week</h1>
+            <div class="field--name-field-text"><p>Every November, schools and caterers across the UK celebrate school meals and the people who cook them.</p></div>
+          </div>
+          <div class="hero-media">
+            <div class="field--name-field-image"><img src="img/nsmw/nsmw-2024-c.webp" alt="Pupils at an NSMW event in Parliament holding a #TheGreatSchoolLunch selfie frame in front of a LACA banner" width="795" height="530"></div>
+          </div>
+        </div>
+        <div class="page-list">
+          <nav class="view-nsmw-page-list" aria-label="National School Meals Week"><ul class="view-content"><li class="views-row"><a href="#nsmw">Overview</a></li><li class="views-row active"><a href="#nsmw-get-involved" aria-current="page">Get involved</a></li><li class="views-row"><a href="#nsmw-resources">Resources</a></li></ul></nav>
+        </div>
+      </article>
     </div>
   </div>
 
@@ -2369,16 +2410,27 @@ our range frameworks provide a fully compliant way to source all of your caterin
 <!-- ================= PAGE: NSMW RESOURCES TAB (basic page, year-round resource library) ================= -->
 <!-- Basic page /national-school-meals-week/resources (replaces the old site's Resources page and its category pages). The yearly materials live on the Event node. -->
 <section class="view view--nsmw-section" data-view="nsmw-resources" hidden>
-  <!-- Block: NSMW section header. One custom block (block_content type basic: body only today, or add field_subtitle, field_title, field_text) placed in the header region of the three NSMW section pages:
-       Overview, Get involved and Resources. It is identical on all three; each node's own title is hidden here and shows as the h2 at the top of its content. -->
-  <div class="band gradient-band" style="margin-top:28px">
+  <!-- Paragraph: membership_hero (existing type, as on membership_page via field_membership_page_hero) · fields: field_subtitle, field_title, field_text, field_buttons (empty here), field_image.
+       Identical on Overview, Get involved and Resources (placement on the page nodes: see DRUPAL-MAPPING.md 2c). No background field: it sits on white, never the pink gradient.
+       Page-list: a view block of the three NSMW pages (like membership_page_hero_list, which lists membership_page nodes); the current page's row gets the class active
+       (as tsfp_theme_preprocess_views_view_unformatted does today); the prototype also sets aria-current. Each node's own title is hidden here and shows as the h2 in its content. -->
+  <div class="band header-band" style="margin-top:28px">
     <div class="wrap hero">
-      <p class="eyebrow">Campaign</p>
-      <h1>National School Meals Week</h1>
-      <div class="prose lede"><p>Every November, schools and caterers across the UK celebrate school meals and the people who cook them.</p></div>
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week, 3 items) placed directly under the section header on the same three pages;
-           the active trail marks the current item with aria-current. The 2026 Event page and the Makeover Competition page do not show it. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources" aria-current="page">Resources</a></nav>
+      <article class="paragraph paragraph--membership_hero">
+        <div class="hero-wrapper">
+          <div class="hero-content">
+            <p class="field--name-field-subtitle">Campaign</p>
+            <h1 class="field--name-field-title">National School Meals Week</h1>
+            <div class="field--name-field-text"><p>Every November, schools and caterers across the UK celebrate school meals and the people who cook them.</p></div>
+          </div>
+          <div class="hero-media">
+            <div class="field--name-field-image"><img src="img/nsmw/nsmw-2024-c.webp" alt="Pupils at an NSMW event in Parliament holding a #TheGreatSchoolLunch selfie frame in front of a LACA banner" width="795" height="530"></div>
+          </div>
+        </div>
+        <div class="page-list">
+          <nav class="view-nsmw-page-list" aria-label="National School Meals Week"><ul class="view-content"><li class="views-row"><a href="#nsmw">Overview</a></li><li class="views-row"><a href="#nsmw-get-involved">Get involved</a></li><li class="views-row active"><a href="#nsmw-resources" aria-current="page">Resources</a></li></ul></nav>
+        </div>
+      </article>
     </div>
   </div>
 
@@ -2700,10 +2752,10 @@ our range frameworks provide a fully compliant way to source all of your caterin
 <!-- ================= PAGE: NSMW 2026 (Event node with paragraphs; a child page of NSMW, not a tab) ================= -->
 <!-- The existing Event node /events/national-school-meals-week-2026: title, body, field_start_date, field_end_date, field_images, field_attachment.
      Proposal: add the existing paragraphs field (field_content) to the Event type. The downloads paragraphs below replace the plain field_attachment list.
-     It has its own header and a back link to the NSMW Overview, and no section menu: next year it is archived and the Overview features NSMW 2027. -->
+     It has its own header and a back link to the NSMW Overview, and no NSMW page-list: next year it is archived and the Overview features NSMW 2027. -->
 <section class="view view--campaign" data-view="nsmw-2026" hidden>
   <!-- Event node fields (not a paragraph): title, field_start_date, field_end_date, field_images, body summary -->
-  <div class="band gradient-band" style="margin-top:28px">
+  <div class="band header-band" style="margin-top:28px">
     <div class="wrap hero">
       <div class="split">
         <div>
@@ -2942,7 +2994,7 @@ our range frameworks provide a fully compliant way to source all of your caterin
        School Chef of the Year page (/SCOTY): hero (field_subtitle, title, body, field_buttons, field_image), the three-stage date strip, field_extra_description,
        field_attachment (empty here: the terms are in the extra description) and the related_content view. -->
   <!-- Competition hero: field_subtitle (eyebrow), title, body, field_buttons; field_image on the right -->
-  <div class="band gradient-band" style="margin-top:28px">
+  <div class="band header-band" style="margin-top:28px">
     <div class="wrap hero">
       <div class="split">
         <div>
