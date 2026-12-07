@@ -434,9 +434,6 @@ h3 { font-size: var(--h5); line-height: 1.3; }
 .subnav--section a { font-size: 15px; }
 .hero:has(> .subnav--section) { padding-bottom: 0; }
 .view > .band.gradient-band:first-child:has(.subnav--section) + .band > .wrap.section { border-top: 0; padding-top: 56px; }
-/* Overview: this year's week as a featured call to action with the campaign logo */
-.cta-band--feature .cta-logo { width: 120px; height: 120px; border-radius: 20px; background: #fff; padding: 8px; object-fit: contain; }
-@media (min-width: 900px) { .cta-band--feature { grid-template-columns: auto 1fr auto; gap: 40px; } .cta-band--feature .cta-logo { width: 152px; height: 152px; } }
 /* Overview: the "How to get involved" teaser has four audience cards */
 .nsmw-teaser .features { max-width: none; }
 @media (min-width: 768px) { .nsmw-teaser .features { grid-template-columns: repeat(2, 1fr); } }
@@ -2025,13 +2022,22 @@ our range frameworks provide a fully compliant way to source all of your caterin
     </div>
   </div>
 
-  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button). This year's week, linking to the 2026 Event node.
-       The campaign logo needs an optional image field on call_to_action (none was seen on the live type); without it the band shows text only. -->
-  <div class="wrap section section--cta paragraph paragraph--call_to_action">
-    <div class="cta-band cta-band--feature">
-      <img class="cta-logo" src="img/nsmw/campaign-logo.webp" alt="NSMW 2026 One Big Celebration logo" width="900" height="900" loading="lazy">
-      <div><h2>NSMW 2026: 9 to 13 November</h2><p>120 years of school meals: five theme days, free resources, the NSMW 120 Gallery and the Big Dining Room Makeover.</p></div>
-      <div class="btn-row"><a class="btn btn--white" href="#nsmw-2026">See NSMW 2026 <svg><use href="#i-arrow"/></svg></a></div>
+  <!-- Paragraph: text_with_image (existing type) · fields: field_image, field_subtitle, field_title, field_text, field_paragraph_button. This year's week, linking to the 2026 Event node.
+       field_image holds the campaign logo, shown whole on a white tile. The image sits on the right so it does not repeat the intro above; this needs an image position
+       option (left or right) on text_with_image, which was not seen on the live type. Next year it features NSMW 2027. -->
+  <div class="band paragraph paragraph--text_with_image">
+    <div class="wrap section">
+      <div class="split">
+        <div>
+          <p class="eyebrow">This year</p>
+          <h2 class="rule">NSMW 2026: 9 to 13 November</h2>
+          <div class="prose lede" style="margin-top:22px">
+            <p>120 years of school meals: five theme days, free resources, the NSMW 120 Gallery and the Big Dining Room Makeover.</p>
+          </div>
+          <div class="btn-row" style="margin-top:28px"><a class="btn" href="#nsmw-2026">See NSMW 2026 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+        <div class="logo-panel"><img src="img/nsmw/campaign-logo.webp" alt="NSMW 2026 One Big Celebration logo" width="900" height="900" loading="lazy" style="width:min(100%, 280px)"></div>
+      </div>
     </div>
   </div>
 
@@ -2068,28 +2074,6 @@ our range frameworks provide a fully compliant way to source all of your caterin
           <p>Share the logos and stories with your customers.</p>
           <a class="edition-link" href="#suppliers" style="margin-top:12px">For suppliers <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Paragraph: faq (existing type) · fields: field_title, field_faq_item (faq_item). All 12 questions from the old NSMW FAQ page, merged with the 6 that were on this page.
-       The id is a fragment target: the old FAQ page (#nsmw-faq, /national-school-meals-week/faq) redirects here. -->
-  <div class="band band--plain paragraph paragraph--faq" id="faq">
-    <div class="wrap section">
-      <div class="center-head faq-head"><h2 class="rule">FAQ</h2></div>
-      <div class="faq">
-        <details class="paragraph paragraph--faq_item"><summary>What is National School Meals Week?<span class="pm" aria-hidden="true"></span></summary><div class="ans">A campaign to raise awareness of the school food that professional caterers serve every day in schools across England and Wales.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>When is National School Meals Week?<span class="pm" aria-hidden="true"></span></summary><div class="ans">NSMW is held every November. NSMW 2026 ran from Monday 9 to Friday 13 November 2026. <a href="#nsmw-2026">See NSMW 2026</a>.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>Who can get involved?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Anyone with an interest in school food: schools, academies, caterers, suppliers to the industry, parents and pupils. Follow us on social media to see what is happening.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>How can I get involved?<span class="pm" aria-hidden="true"></span></summary><div class="ans">The <a href="#nsmw-get-involved">Get involved</a> page has easy steps for caterers and schools, parents, pupils and suppliers.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>What resources can I use?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Posters, stickers, activity sheets, logos, email footers, social media posts and letter templates, free to download. Many are in English and Welsh, many can be used all year, and new ones are added regularly. <a href="#nsmw-resources">Browse the resource library</a>.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>When should I start planning my NSMW event?<span class="pm" aria-hidden="true"></span></summary><div class="ans">As early as you can. Advertising your events is the first step to making them a success: plan your menus and tell everyone the dates. The <a href="#nsmw-resources">resource library</a> also has themes and events you can run all year, so you can plan your marketing calendar.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>I can&rsquo;t print the resources. Can you help?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We can print and post them for a small admin, print and postage charge. Call 0333 005 0226 for details.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>I have a large number of schools. Can someone help me coordinate my event?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We can help you plan, print in bulk and send everything directly to your schools. Call the NSMW team on 0333 005 0226 or email admin@theschoolfoodpeople.co.uk with details of what you need, and we will come back with prices and a plan.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>Can you help me with publicity?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Contacting your local press and radio is a good way to promote your event. We also have PR specialists who can help if you need them.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>Do I need to be a member of The School Food People?<span class="pm" aria-hidden="true"></span></summary><div class="ans">No. Anyone can take part in the week. Membership gives you access to more resources and other benefits: see <a href="https://www.theschoolfoodpeople.co.uk/">theschoolfoodpeople.co.uk</a> for the packages.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>We are a supplier or other company. Can we take part?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. Call 0333 005 0226 to hear about the packages available and how you can be part of the week.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>I live outside the UK. Can I join?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We would love to link up with other countries to make NSMW a global partnership. Please get in touch.</div></details>
       </div>
     </div>
   </div>
@@ -2164,7 +2148,7 @@ our range frameworks provide a fully compliant way to source all of your caterin
   <!-- Paragraph: past_editions (NEW type (proposed), as on Past shows) · fields: field_subtitle, field_title, field_editions_view, field_paragraph_button.
        The view lists Event nodes tagged NSMW (taxonomy term on field_tags), newest first. Years from before the move (2013 to 2025) link to the old NSMW site until their photos are moved.
        Fallback if a views reference is not wanted: a masonry_cards paragraph with one hand-made card per year. -->
-  <div class="band band--plain paragraph paragraph--past_editions">
+  <div class="band paragraph paragraph--past_editions">
     <div class="wrap section">
       <div class="section-head"><div><p class="eyebrow">Archive</p><h2 class="rule">Previous years</h2></div></div>
       <div class="albums">
@@ -2191,6 +2175,28 @@ our range frameworks provide a fully compliant way to source all of your caterin
         </div>
       </div>
       <div class="btn-row archive-more"><a class="btn btn--outline" href="https://theschoolfoodpeoplensmw.co.uk/gallery-2021/gallery/">Galleries from 2013 to 2025 <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+
+  <!-- Paragraph: faq (existing type) · fields: field_title, field_faq_item (faq_item). All 12 questions from the old NSMW FAQ page, merged with the 6 that were on this page.
+       The id is a fragment target: the old FAQ page (#nsmw-faq, /national-school-meals-week/faq) redirects here. -->
+  <div class="band band--plain paragraph paragraph--faq" id="faq">
+    <div class="wrap section">
+      <div class="center-head faq-head"><h2 class="rule">FAQ</h2></div>
+      <div class="faq">
+        <details class="paragraph paragraph--faq_item"><summary>What is National School Meals Week?<span class="pm" aria-hidden="true"></span></summary><div class="ans">A campaign to raise awareness of the school food that professional caterers serve every day in schools across England and Wales.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>When is National School Meals Week?<span class="pm" aria-hidden="true"></span></summary><div class="ans">NSMW is held every November. NSMW 2026 ran from Monday 9 to Friday 13 November 2026. <a href="#nsmw-2026">See NSMW 2026</a>.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>Who can get involved?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Anyone with an interest in school food: schools, academies, caterers, suppliers to the industry, parents and pupils. Follow us on social media to see what is happening.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>How can I get involved?<span class="pm" aria-hidden="true"></span></summary><div class="ans">The <a href="#nsmw-get-involved">Get involved</a> page has easy steps for caterers and schools, parents, pupils and suppliers.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>What resources can I use?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Posters, stickers, activity sheets, logos, email footers, social media posts and letter templates, free to download. Many are in English and Welsh, many can be used all year, and new ones are added regularly. <a href="#nsmw-resources">Browse the resource library</a>.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>When should I start planning my NSMW event?<span class="pm" aria-hidden="true"></span></summary><div class="ans">As early as you can. Advertising your events is the first step to making them a success: plan your menus and tell everyone the dates. The <a href="#nsmw-resources">resource library</a> also has themes and events you can run all year, so you can plan your marketing calendar.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>I can&rsquo;t print the resources. Can you help?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We can print and post them for a small admin, print and postage charge. Call 0333 005 0226 for details.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>I have a large number of schools. Can someone help me coordinate my event?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We can help you plan, print in bulk and send everything directly to your schools. Call the NSMW team on 0333 005 0226 or email admin@theschoolfoodpeople.co.uk with details of what you need, and we will come back with prices and a plan.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>Can you help me with publicity?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Contacting your local press and radio is a good way to promote your event. We also have PR specialists who can help if you need them.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>Do I need to be a member of The School Food People?<span class="pm" aria-hidden="true"></span></summary><div class="ans">No. Anyone can take part in the week. Membership gives you access to more resources and other benefits: see <a href="https://www.theschoolfoodpeople.co.uk/">theschoolfoodpeople.co.uk</a> for the packages.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>We are a supplier or other company. Can we take part?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. Call 0333 005 0226 to hear about the packages available and how you can be part of the week.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>I live outside the UK. Can I join?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We would love to link up with other countries to make NSMW a global partnership. Please get in touch.</div></details>
+      </div>
     </div>
   </div>
 
@@ -2374,20 +2380,12 @@ our range frameworks provide a fully compliant way to source all of your caterin
     </div>
   </div>
 
-  <!-- Page body (formatted text, not a paragraph): the node title as h2, an intro and links to the categories below. In Drupal these are fragment links (#theme-days) to ids
+  <!-- Page body (formatted text, not a paragraph): the node title as h2, an intro (ending with a link to that year's Event node, which carries that year's downloads) and links to the categories below. In Drupal these are fragment links (#theme-days) to ids
        set on the downloads paragraphs that start each category; the prototype registers each id in ANCHOR_OWNER so the hash router scrolls to it. -->
   <div class="band band--plain">
     <div class="wrap section" style="padding-bottom:40px">
-      <div class="section-head"><div><h2 class="rule">Resources</h2><p class="lede" style="margin:22px 0 0">Free materials for theme days and other events. Many are not tied to a date, so you can use them all year, and many come in English and Welsh.</p></div></div>
+      <div class="section-head"><div><h2 class="rule">Resources</h2><p class="lede" style="margin:22px 0 0">Free materials for theme days and other events. Many are not tied to a date, so you can use them all year, and many come in English and Welsh.</p><p class="lede" style="margin:12px 0 0">Looking for NSMW 2026? Its posters, logos and theme day files are on the <a href="#nsmw-2026">NSMW 2026 page</a>.</p></div></div>
       <nav aria-label="Resource categories"><ul class="jump-links"><li><a href="#res-supplier">Supplier support to serve hot school lunches</a></li><li><a href="#res-themed">Themed resources</a></li><li><a href="#res-past-theme-days">Past NSMW theme days</a></li><li><a href="#res-general">General themed resources</a></li><li><a href="#res-recipe-book">Let&rsquo;s Get Cooking recipe book</a></li></ul></nav>
-    </div>
-  </div>
-
-  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button). Points to the yearly Event node, which carries that year's downloads. -->
-  <div class="wrap section section--cta paragraph paragraph--call_to_action">
-    <div class="cta-band">
-      <div><h2>Looking for NSMW 2026?</h2><p>Materials for NSMW 2026 are on the NSMW 2026 page: posters, logos, social media graphics and the files for each theme day.</p></div>
-      <div class="btn-row"><a class="btn btn--white" href="#nsmw-2026">See NSMW 2026 <svg><use href="#i-arrow"/></svg></a></div>
     </div>
   </div>
 
@@ -2848,14 +2846,22 @@ our range frameworks provide a fully compliant way to source all of your caterin
     </div>
   </div>
 
-  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button). The button links to the Competition node. -->
-  <div class="wrap section section--cta paragraph paragraph--call_to_action">
-    <div class="cta-band">
-      <div><h2>The Big Dining Room Makeover</h2><p>One school in England or Wales wins &pound;1,200 of design and print to refresh its dining counter. Entries closed on Friday 27 November 2026, and the winner is due to be announced in early December.</p></div>
-      <div class="btn-row"><a class="btn btn--white" href="#nsmw-makeover">Competition details <svg><use href="#i-arrow"/></svg></a></div>
+  <!-- Paragraph: text_with_image (existing type) · fields: field_image, field_subtitle, field_title, field_text, field_paragraph_button. The button links to the Competition node. -->
+  <div class="band paragraph paragraph--text_with_image">
+    <div class="wrap section">
+      <div class="split">
+        <img class="hero-img hero-img--short" src="img/nsmw/makeover-after.webp" alt="Illustration of a colourful school dining counter from the NSMW campaign leaflet" width="1000" height="501" loading="lazy">
+        <div>
+          <p class="eyebrow">Competition</p>
+          <h2 class="rule">The Big Dining Room Makeover</h2>
+          <div class="prose lede" style="margin-top:22px">
+            <p>One school in England or Wales wins &pound;1,200 of design and print to refresh its dining counter. Entries closed on Friday 27 November 2026, and the winner is due to be announced in early December.</p>
+          </div>
+          <div class="btn-row" style="margin-top:28px"><a class="btn" href="#nsmw-makeover">Competition details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </div>
     </div>
   </div>
-
 
   <!-- Paragraph: image_gallery (NEW type (proposed)) · fields: field_subtitle, field_title, field_text, field_paragraph_button (empty here), field_images (media, multiple; each image's alt text and caption come from the media item).
        Replaces the old NSMW 120 Gallery page. The prototype shows the first 40 of the 154 people in the old gallery's order; in Drupal field_images holds all of them.
