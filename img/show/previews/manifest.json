@@ -1,0 +1,47 @@
+[
+ {
+  "url": "https://schoolfoodshow.co.uk/sites/default/files/docs/the_nec_-_site_map.pdf",
+  "file": "the_nec_-_site_map.pdf",
+  "type": "pdf",
+  "bytes": 1042083,
+  "http_status": 200,
+  "preview": "img/show/previews/the-nec-site-map.webp",
+  "reason_if_null": null
+ },
+ {
+  "url": "https://schoolfoodshow.co.uk/sites/default/files/docs/the_school_food_people_-_delegate_joining_instructions_2026_0.pdf",
+  "file": "the_school_food_people_-_delegate_joining_instructions_2026_0.pdf",
+  "type": "pdf",
+  "bytes": 143743,
+  "http_status": 200,
+  "preview": "img/show/previews/the-school-food-people-delegate-joining-instructions-2026-0.webp",
+  "reason_if_null": null
+ },
+ {
+  "url": "https://schoolfoodshow.co.uk/sites/default/files/docs/the_school_food_people_show_2027_booking_form_3m_x_2m.docx",
+  "file": "the_school_food_people_show_2027_booking_form_3m_x_2m.docx",
+  "type": "docx",
+  "bytes": 42736,
+  "http_status": 200,
+  "preview": "img/show/previews/the-school-food-people-show-2027-booking-form-3m-x-2m.webp",
+  "reason_if_null": null
+ },
+ {
+  "url": "https://schoolfoodshow.co.uk/sites/default/files/docs/tsfp_event_information_2027_js.pdf",
+  "file": "tsfp_event_information_2027_js.pdf",
+  "type": "pdf",
+  "bytes": 2014376,
+  "http_status": 200,
+  "preview": "img/show/previews/tsfp-event-information-2027-js.webp",
+  "reason_if_null": null
+ },
+ {
+  "url": "https://schoolfoodshow.co.uk/sites/default/files/docs/the_school_food_people_show_forum_2026_-_exhibitor_terms_and_conditions.pdf",
+  "file": "the_school_food_people_show_forum_2026_-_exhibitor_terms_and_conditions.pdf",
+  "type": "pdf",
+  "bytes": null,
+  "http_status": 404,
+  "preview": null,
+  "reason_if_null": "404 on the old site"
+ }
+]
