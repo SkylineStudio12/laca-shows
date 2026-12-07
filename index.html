@@ -428,13 +428,19 @@ h3 { font-size: var(--h5); line-height: 1.3; }
 .lb-nav { display: flex; align-items: center; gap: 12px; }
 @media (min-width: 700px) { .lb-figure { padding: 32px 88px 0; } .lb-img { max-height: calc(100dvh - 190px); } }
 @media (prefers-reduced-motion: reduce) { .gallery-thumb img, .dl-go svg { transition: none; } }
-/* ---------- NSMW basic pages (Get involved, Resources, Zones, News, FAQ, NSMW 120 Gallery, Makeover) ---------- */
-/* section menu: a menu block in the page header, styled like the Show's tabs (scrolls sideways on small screens) */
+/* ---------- NSMW section (Overview, Get involved, Resources tabs) and its child pages ---------- */
+/* section menu: a menu block under the shared header, styled like the Show's tabs; three items fit in one row at 375px */
 .subnav--section { margin: 40px 0 0; gap: 24px; }
 .subnav--section a { font-size: 15px; }
 .hero:has(> .subnav--section) { padding-bottom: 0; }
 .view > .band.gradient-band:first-child:has(.subnav--section) + .band > .wrap.section { border-top: 0; padding-top: 56px; }
-.faq-more { justify-content: center; margin-top: 32px; }
+/* Overview: this year's week as a featured call to action with the campaign logo */
+.cta-band--feature .cta-logo { width: 120px; height: 120px; border-radius: 20px; background: #fff; padding: 8px; object-fit: contain; }
+@media (min-width: 900px) { .cta-band--feature { grid-template-columns: auto 1fr auto; gap: 40px; } .cta-band--feature .cta-logo { width: 152px; height: 152px; } }
+/* Overview: the "How to get involved" teaser has four audience cards */
+.nsmw-teaser .features { max-width: none; }
+@media (min-width: 768px) { .nsmw-teaser .features { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .nsmw-teaser .features { grid-template-columns: repeat(4, 1fr); } }
 /* resource library: category jump links, category starts and plain file tiles */
 .jump-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .jump-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border: 1px solid var(--role-border-accent-subtle); border-radius: 999px; background: #fff; color: var(--role-text-brand-dark); font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color .2s ease, background .2s ease; }
@@ -579,6 +585,9 @@ button.session-speaker:hover { border-color: var(--role-border-accent); }
 .subnav a { transition: color .2s ease, border-color .25s ease; }
 @keyframes view-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .view.is-entering { animation: view-in .32s var(--ease-out) both; }
+/* NSMW tabs share one header: only the content under the tabs fades in on a tab switch */
+.view--nsmw-section.is-entering { animation: none; }
+.view--nsmw-section.is-entering > :not(.gradient-band) { animation: view-in .32s var(--ease-out) both; }
 
 /* 2. FAQ: answers slide open (browsers without ::details-content open instantly, as before) */
 .faq details { interpolate-size: allow-keywords; }
@@ -606,6 +615,7 @@ button.session-speaker:hover { border-color: var(--role-border-accent); }
 
 @media (prefers-reduced-motion: reduce) {
   .view.is-entering { animation: none; }
+  .view--nsmw-section.is-entering > * { animation: none; }
   .faq details::details-content { transition: none; }
   .reveal { opacity: 1; transform: none; }
 }
@@ -1981,19 +1991,20 @@ our range frameworks provide a fully compliant way to source all of your caterin
 </section>
 
 
-<!-- ================= PAGE: NATIONAL SCHOOL MEALS WEEK (permanent landing page, no edition tabs) ================= -->
+<!-- ================= NSMW SECTION: 3 tabs (Overview, Get involved, Resources) sharing one header block and one menu block ================= -->
+<!-- ================= PAGE: NATIONAL SCHOOL MEALS WEEK, OVERVIEW TAB (basic page) ================= -->
 <!-- A basic page (landing page) built from field_content paragraphs, at /national-school-meals-week. The yearly pages are Event nodes (see #nsmw-2026). -->
-<section class="view view--campaign" data-view="nsmw" hidden>
-  <!-- Page header (not a paragraph): title, field_subtitle, body summary -->
+<section class="view view--nsmw-section" data-view="nsmw" hidden>
+  <!-- Block: NSMW section header. One custom block (block_content, fields: field_subtitle, field_title, field_text) placed in the header region of the three NSMW section pages:
+       Overview, Get involved and Resources. It is identical on all three; each node's own title is hidden here and shows as the h2 at the top of its content. -->
   <div class="band gradient-band" style="margin-top:28px">
     <div class="wrap hero">
       <p class="eyebrow">Campaign</p>
       <h1>National School Meals Week</h1>
       <div class="prose lede"><p>Every November, schools and caterers across the UK celebrate school meals and the people who cook them.</p></div>
-      <!-- NSMW-MENU:nsmw -->
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week) placed in the page header of every NSMW page; the active trail marks the current item with aria-current. Separate from the Show & Forum edition tabs. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw" aria-current="page">Overview</a><a href="#nsmw-2026">NSMW 2026</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources">Resources</a><a href="#nsmw-zones">Zones</a><a href="#nsmw-news">News</a><a href="#nsmw-faq">FAQ</a><a href="#nsmw-120-gallery">NSMW 120 Gallery</a><a href="#nsmw-makeover">Makeover</a><a href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact</a></nav>
-      <!-- /NSMW-MENU -->
+      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week, 3 items) placed directly under the section header on the same three pages;
+           the active trail marks the current item with aria-current. The 2026 Event page and the Makeover Competition page do not show it. -->
+      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw" aria-current="page">Overview</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources">Resources</a></nav>
     </div>
   </div>
 
@@ -2009,24 +2020,151 @@ our range frameworks provide a fully compliant way to source all of your caterin
             <p>National School Meals Week raises awareness of the food that professional caterers serve in schools every day, and of the sector&rsquo;s need for more funding.</p>
             <p>Schools run themed lunches, share their stories with #onebigshare and invite their MP or local councillors in for a meal. Anyone with an interest in school food can take part: schools, academies, caterers, suppliers, parents and pupils.</p>
           </div>
-          <div class="btn-row" style="margin-top:24px"><a class="btn btn--outline" href="#nsmw-get-involved">How to get involved <svg><use href="#i-arrow"/></svg></a></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button) -->
+  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button). This year's week, linking to the 2026 Event node.
+       The campaign logo needs an optional image field on call_to_action (none was seen on the live type); without it the band shows text only. -->
   <div class="wrap section section--cta paragraph paragraph--call_to_action">
-    <div class="cta-band">
-      <div><h2>NSMW 2026: 9 to 13 November</h2><p>120 years of school meals: five theme days, free resources and the Big Dining Room Makeover.</p></div>
+    <div class="cta-band cta-band--feature">
+      <img class="cta-logo" src="img/nsmw/campaign-logo.webp" alt="NSMW 2026 One Big Celebration logo" width="900" height="900" loading="lazy">
+      <div><h2>NSMW 2026: 9 to 13 November</h2><p>120 years of school meals: five theme days, free resources, the NSMW 120 Gallery and the Big Dining Room Makeover.</p></div>
       <div class="btn-row"><a class="btn btn--white" href="#nsmw-2026">See NSMW 2026 <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+
+  <!-- Paragraph: icon_cards (existing type) · fields: field_subtitle, field_title, field_icon_cards (icon_card: field_icon, field_title, field_text, link).
+       A short teaser: one card per audience, each linking to its section on the Get involved page. A link per card is needed; the live icon_card showed no link field, so add one (or use buttons). -->
+  <div class="band paragraph paragraph--icon_cards nsmw-teaser">
+    <div class="wrap section">
+      <div class="center-head">
+        <p class="eyebrow">Take part</p>
+        <h2 class="rule">How to get involved</h2>
+      </div>
+      <div class="features">
+        <div class="feature paragraph paragraph--icon_card">
+          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-school"/></svg></div>
+          <h3>Caterers and schools</h3>
+          <p>Run themed lunches, invite your MP and promote school food all year.</p>
+          <a class="edition-link" href="#caterers" style="margin-top:12px">For caterers and schools <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="feature paragraph paragraph--icon_card">
+          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
+          <h3>Parents and carers</h3>
+          <p>Book your child a school lunch during the week.</p>
+          <a class="edition-link" href="#parents" style="margin-top:12px">For parents and carers <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="feature paragraph paragraph--icon_card">
+          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-bulb"/></svg></div>
+          <h3>Pupils</h3>
+          <p>Stay for lunch and join in the activities.</p>
+          <a class="edition-link" href="#pupils" style="margin-top:12px">For pupils <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="feature paragraph paragraph--icon_card">
+          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-stand"/></svg></div>
+          <h3>Suppliers</h3>
+          <p>Share the logos and stories with your customers.</p>
+          <a class="edition-link" href="#suppliers" style="margin-top:12px">For suppliers <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paragraph: faq (existing type) · fields: field_title, field_faq_item (faq_item). All 12 questions from the old NSMW FAQ page, merged with the 6 that were on this page.
+       The id is a fragment target: the old FAQ page (#nsmw-faq, /national-school-meals-week/faq) redirects here. -->
+  <div class="band band--plain paragraph paragraph--faq" id="faq">
+    <div class="wrap section">
+      <div class="center-head faq-head"><h2 class="rule">FAQ</h2></div>
+      <div class="faq">
+        <details class="paragraph paragraph--faq_item"><summary>What is National School Meals Week?<span class="pm" aria-hidden="true"></span></summary><div class="ans">A campaign to raise awareness of the school food that professional caterers serve every day in schools across England and Wales.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>When is National School Meals Week?<span class="pm" aria-hidden="true"></span></summary><div class="ans">NSMW is held every November. NSMW 2026 ran from Monday 9 to Friday 13 November 2026. <a href="#nsmw-2026">See NSMW 2026</a>.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>Who can get involved?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Anyone with an interest in school food: schools, academies, caterers, suppliers to the industry, parents and pupils. Follow us on social media to see what is happening.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>How can I get involved?<span class="pm" aria-hidden="true"></span></summary><div class="ans">The <a href="#nsmw-get-involved">Get involved</a> page has easy steps for caterers and schools, parents, pupils and suppliers.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>What resources can I use?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Posters, stickers, activity sheets, logos, email footers, social media posts and letter templates, free to download. Many are in English and Welsh, many can be used all year, and new ones are added regularly. <a href="#nsmw-resources">Browse the resource library</a>.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>When should I start planning my NSMW event?<span class="pm" aria-hidden="true"></span></summary><div class="ans">As early as you can. Advertising your events is the first step to making them a success: plan your menus and tell everyone the dates. The <a href="#nsmw-resources">resource library</a> also has themes and events you can run all year, so you can plan your marketing calendar.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>I can&rsquo;t print the resources. Can you help?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We can print and post them for a small admin, print and postage charge. Call 0333 005 0226 for details.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>I have a large number of schools. Can someone help me coordinate my event?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We can help you plan, print in bulk and send everything directly to your schools. Call the NSMW team on 0333 005 0226 or email admin@theschoolfoodpeople.co.uk with details of what you need, and we will come back with prices and a plan.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>Can you help me with publicity?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Contacting your local press and radio is a good way to promote your event. We also have PR specialists who can help if you need them.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>Do I need to be a member of The School Food People?<span class="pm" aria-hidden="true"></span></summary><div class="ans">No. Anyone can take part in the week. Membership gives you access to more resources and other benefits: see <a href="https://www.theschoolfoodpeople.co.uk/">theschoolfoodpeople.co.uk</a> for the packages.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>We are a supplier or other company. Can we take part?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. Call 0333 005 0226 to hear about the packages available and how you can be part of the week.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>I live outside the UK. Can I join?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We would love to link up with other countries to make NSMW a global partnership. Please get in touch.</div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Views reference: the main site's existing news view (news content type), filtered by the NSMW taxonomy tag, newest first.
+       Teasers reuse the album card (image, title, date). For now each item links to its article on the old NSMW site, until the articles are moved into news nodes.
+       The id is a fragment target: the old News page (#nsmw-news, /national-school-meals-week/news) redirects here. -->
+  <div class="band paragraph paragraph--views_reference" id="news">
+    <div class="wrap section">
+      <div class="section-head"><div><p class="eyebrow">News</p><h2 class="rule">Latest news</h2></div></div>
+      <div class="albums">
+        <div class="edition paragraph paragraph--news_teaser">
+          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/throwback-menus-tasting-120-years-of-history/">
+            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-throwback.webp" alt="" loading="lazy" width="600" height="398"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
+            <h3>Throwback Menus: Tasting 120 Years of History</h3>
+            <p><time datetime="2026-11-11">11 November 2026</time></p>
+          </a>
+        </div>
+        <div class="edition paragraph paragraph--news_teaser">
+          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/cardiff-schools-celebrate-universal-free-school-meals-rollout/">
+            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-cardiff.webp" alt="" loading="lazy" width="600" height="400"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
+            <h3>Cardiff Schools Celebrate Universal Free School Meals Rollout</h3>
+            <p><time datetime="2026-11-11">11 November 2026</time></p>
+          </a>
+        </div>
+        <div class="edition paragraph paragraph--news_teaser">
+          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/the-great-roastathon-takes-centre-stage/">
+            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-roastathon.webp" alt="" loading="lazy" width="600" height="398"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
+            <h3>The Great Roastathon Takes Centre Stage</h3>
+            <p><time datetime="2026-11-11">11 November 2026</time></p>
+          </a>
+        </div>
+        <div class="edition paragraph paragraph--news_teaser">
+          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/schoolgrid-celebrates-120-years-of-school-food-tech/">
+            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-schoolgrid.webp" alt="" loading="lazy" width="600" height="398"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
+            <h3>SchoolGrid Celebrates 120 Years of School Food Tech</h3>
+            <p><time datetime="2026-11-11">11 November 2026</time></p>
+          </a>
+        </div>
+        <div class="edition paragraph paragraph--news_teaser">
+          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/tilda-foodservice-launches-national-nsmw-rice-challenge/">
+            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-tilda.webp" alt="" loading="lazy" width="600" height="398"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
+            <h3>Tilda Foodservice Launches National NSMW Rice Challenge</h3>
+            <p><time datetime="2026-11-11">11 November 2026</time></p>
+          </a>
+        </div>
+        <div class="edition paragraph paragraph--news_teaser">
+          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/pokesdown-primary-serves-up-minister-approved-vegan-chilli/">
+            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-pokesdown.webp" alt="" loading="lazy" width="600" height="398"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
+            <h3>Pokesdown Primary Serves Up Minister-Approved Vegan Chilli</h3>
+            <p><time datetime="2026-11-11">11 November 2026</time></p>
+          </a>
+        </div>
+        <div class="edition paragraph paragraph--news_teaser">
+          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/bgl-rieber-celebrates-the-people-behind-the-plate/">
+            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-bgl-rieber.webp" alt="" loading="lazy" width="600" height="353"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
+            <h3>BGL Rieber Celebrates the People Behind the Plate</h3>
+            <p><time datetime="2026-11-11">11 November 2026</time></p>
+          </a>
+        </div>
+        <div class="edition paragraph paragraph--news_teaser">
+          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/yorkshire-leads-the-way-with-nostalgia-and-innovation/">
+            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-yorkshire.webp" alt="" loading="lazy" width="600" height="398"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
+            <h3>Yorkshire Leads the Way with Nostalgia and Innovation</h3>
+            <p><time datetime="2026-11-11">11 November 2026</time></p>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- Paragraph: past_editions (NEW type (proposed), as on Past shows) · fields: field_subtitle, field_title, field_editions_view, field_paragraph_button.
        The view lists Event nodes tagged NSMW (taxonomy term on field_tags), newest first. Years from before the move (2013 to 2025) link to the old NSMW site until their photos are moved.
        Fallback if a views reference is not wanted: a masonry_cards paragraph with one hand-made card per year. -->
-  <div class="band paragraph paragraph--past_editions">
+  <div class="band band--plain paragraph paragraph--past_editions">
     <div class="wrap section">
       <div class="section-head"><div><p class="eyebrow">Archive</p><h2 class="rule">Previous years</h2></div></div>
       <div class="albums">
@@ -2056,53 +2194,6 @@ our range frameworks provide a fully compliant way to source all of your caterin
     </div>
   </div>
 
-  <!-- Paragraph: faq (existing type) · fields: field_title, field_faq_item (faq_item) -->
-  <div class="band band--plain paragraph paragraph--faq">
-    <div class="wrap section">
-      <div class="center-head faq-head"><h2 class="rule">FAQ</h2></div>
-      <div class="faq">
-        <details class="paragraph paragraph--faq_item"><summary>What is National School Meals Week?<span class="pm" aria-hidden="true"></span></summary><div class="ans">A campaign to raise awareness of the school food that professional caterers serve every day in schools across England and Wales.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>Who can get involved?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Anyone with an interest in school food: schools, academies, caterers, suppliers to the industry, parents and pupils. Schools from outside the UK are welcome too.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>What resources can I use?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Posters, stickers, activity sheets, logos, email footers, social media posts, letter templates and press releases, free to download. Many are in English and Welsh, and many can be used all year. <a href="#nsmw-resources">Browse the resource library</a>.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>I can&rsquo;t print the resources. Can you help?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We can print and post them for a small admin, print and postage charge. For a large number of schools we can also plan the event and send everything directly to each school. Call 0333 005 0226.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>Do I need to be a member of The School Food People?<span class="pm" aria-hidden="true"></span></summary><div class="ans">No. Membership gives you access to more resources and benefits, but anyone can take part in the week.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>We are a supplier. Can we take part?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. Call 0333 005 0226 to hear about the packages available.</div></details>
-      </div>
-      <div class="btn-row faq-more"><a class="btn btn--outline" href="#nsmw-faq">See all questions <svg><use href="#i-arrow"/></svg></a></div>
-    </div>
-  </div>
-
-  <!-- Paragraph: icon_cards (existing type) · fields: field_subtitle, field_title, field_icon_cards (icon_card: field_icon, field_title, field_text, link).
-       A link per card is needed here; the live icon_card showed no link field, so add one (or use buttons). The links go to the NSMW basic pages. -->
-  <div class="band paragraph paragraph--icon_cards">
-    <div class="wrap section">
-      <div class="center-head">
-        <p class="eyebrow">More about NSMW</p>
-        <h2 class="rule">Plan your week</h2>
-      </div>
-      <div class="features">
-        <div class="feature paragraph paragraph--icon_card">
-          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
-          <h3>Get involved</h3>
-          <p>What caterers, schools, parents, pupils and suppliers can do during the week.</p>
-          <a class="edition-link" href="#nsmw-get-involved" style="margin-top:12px">Get involved <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="feature paragraph paragraph--icon_card">
-          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-school"/></svg></div>
-          <h3>Zones</h3>
-          <p>Separate pages for pupils, parents, and caterers and schools.</p>
-          <a class="edition-link" href="#nsmw-zones" style="margin-top:12px">Visit the zones <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="feature paragraph paragraph--icon_card">
-          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-images"/></svg></div>
-          <h3>Resource library</h3>
-          <p>Theme days, recipe books and posters from past years, many of them usable all year round.</p>
-          <a class="edition-link" href="#nsmw-resources" style="margin-top:12px">Browse resources <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button). Contact details for the NSMW team; the old site's Contact page is not moved. -->
   <div class="wrap section section--cta paragraph paragraph--call_to_action">
     <div class="cta-band">
@@ -2112,204 +2203,127 @@ our range frameworks provide a fully compliant way to source all of your caterin
   </div>
 </section>
 
-<!-- ================= PAGE: NSMW 2026 (Event node with paragraphs, no edition tabs) ================= -->
-<!-- The existing Event node /events/national-school-meals-week-2026: title, body, field_start_date, field_end_date, field_images, field_attachment.
-     Proposal: add the existing paragraphs field (field_content) to the Event type. The downloads paragraphs below replace the plain field_attachment list. -->
-<section class="view view--campaign" data-view="nsmw-2026" hidden>
-  <!-- Event node fields (not a paragraph): title, field_start_date, field_end_date, field_images, body summary -->
+
+<!-- ================= PAGE: NSMW GET INVOLVED TAB (basic page) ================= -->
+<!-- Basic page /national-school-meals-week/get-involved. Replaces the old Get involved page and the three Zones pages (one section per audience). -->
+<section class="view view--nsmw-section" data-view="nsmw-get-involved" hidden>
+  <!-- Block: NSMW section header. One custom block (block_content, fields: field_subtitle, field_title, field_text) placed in the header region of the three NSMW section pages:
+       Overview, Get involved and Resources. It is identical on all three; each node's own title is hidden here and shows as the h2 at the top of its content. -->
   <div class="band gradient-band" style="margin-top:28px">
     <div class="wrap hero">
-      <div class="split">
-        <div>
-          <a class="back-link" href="#nsmw"><svg aria-hidden="true"><use href="#i-left"/></svg>National School Meals Week</a>
-          <p class="eyebrow">Event</p>
-          <h1>National School Meals Week 2026</h1>
-          <ul class="meta-line">
-            <li><svg><use href="#i-cal"/></svg>Monday 9 to Friday 13 November 2026</li>
-            <li><svg><use href="#i-pin"/></svg>In schools across the UK</li>
-          </ul>
-          <div class="prose lede"><p>One Big Celebration: 120 years of school meals, with a theme for each day of the week.</p></div>
-        </div>
-        <div class="logo-panel"><img src="img/nsmw/campaign-logo.webp" alt="National School Meals Week 2026 One Big Celebration logo" width="900" height="900" style="width:min(100%, 320px)"></div>
-      </div>
-      <!-- NSMW-MENU:nsmw-2026 -->
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week) placed in the page header of every NSMW page; the active trail marks the current item with aria-current. Separate from the Show & Forum edition tabs. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-2026" aria-current="page">NSMW 2026</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources">Resources</a><a href="#nsmw-zones">Zones</a><a href="#nsmw-news">News</a><a href="#nsmw-faq">FAQ</a><a href="#nsmw-120-gallery">NSMW 120 Gallery</a><a href="#nsmw-makeover">Makeover</a><a href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact</a></nav>
-      <!-- /NSMW-MENU -->
+      <p class="eyebrow">Campaign</p>
+      <h1>National School Meals Week</h1>
+      <div class="prose lede"><p>Every November, schools and caterers across the UK celebrate school meals and the people who cook them.</p></div>
+      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week, 3 items) placed directly under the section header on the same three pages;
+           the active trail marks the current item with aria-current. The 2026 Event page and the Makeover Competition page do not show it. -->
+      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-get-involved" aria-current="page">Get involved</a><a href="#nsmw-resources">Resources</a></nav>
     </div>
   </div>
 
-  <!-- Event node body field (formatted text, not a paragraph) -->
+  <!-- Page body (formatted text, not a paragraph): the node title as h2, an intro, and fragment links to the four audience sections below.
+       In Drupal the ids sit on the info_cards paragraphs that start each section; the prototype registers each id in ANCHOR_OWNER. -->
   <div class="band band--plain">
-    <div class="wrap section">
-      <div class="split" style="align-items:start">
-        <div>
-          <p class="eyebrow">What&rsquo;s in store</p>
-          <h2 class="rule">120 years of school meals</h2>
-          <div class="prose lede" style="margin-top:22px">
-            <p>School lunches have supported children&rsquo;s education since the Education (Provision of Meals) Act 1906. For 2026 we asked schools and caterers to create their own week of celebrations and special events, with free resources for each theme day.</p>
-            <p>The School Food People planned to work with the regions to showcase schools each day, show how school meals have changed, and compare popular recipes from the past with a modern school lunch.</p>
-            <p>Schools that ran a week of events could enter the Big Dining Room Makeover to win &pound;1,200 towards refreshing their dining room. Stories were shared with #onebigshare, #NSMW26 and #nationalschoolmealsweek.</p>
-          </div>
-        </div>
-        <div class="info-card">
-          <h3><svg aria-hidden="true"><use href="#i-cal"/></svg>Theme days</h3>
-          <div>
-            <div class="time-row"><b>Launch day</b><span>Monday 9 November</span></div>
-            <div class="time-row"><b>Bygone Days: 120 years of school meals</b><span>Tuesday 10 November</span></div>
-            <div class="time-row"><b>The Great Roastathon</b><span>Wednesday 11 November</span></div>
-            <div class="time-row"><b>Earth Day</b><span>Thursday 12 November</span></div>
-            <div class="time-row"><b>VIP Day</b><span>Friday 13 November</span></div>
-          </div>
-        </div>
-      </div>
+    <div class="wrap section" style="padding-bottom:40px">
+      <div class="section-head"><div><h2 class="rule">Get involved</h2><p class="lede" style="margin:22px 0 0">National School Meals Week is the one week of the year when we celebrate all that is great about school food. Each year has its own theme and events. NSMW 2026 ran from 9 to 13 November and celebrated 120 years of school meals. Thank you to everyone who took part. Anyone with an interest in school food can join in, and many of the ideas below work all year.</p></div></div>
+      <nav aria-label="Get involved sections"><ul class="jump-links"><li><a href="#caterers">Caterers and schools</a></li><li><a href="#parents">Parents and carers</a></li><li><a href="#pupils">Pupils</a></li><li><a href="#suppliers">Suppliers</a></li></ul></nav>
     </div>
   </div>
 
-  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional), field_title, field_text (optional), field_items (download_item: field_media_document, field_thumbnail (optional; image files make their own), field_title, field_language) -->
-  <div class="band band--plain paragraph paragraph--downloads">
+  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel) · fields: field_subtitle, field_title, field_text, field_info_cards (info_card: icon, field_title, field_text, buttons).
+       From the Get involved page and the old Caterers and schools zone. The id is a fragment target for the jump links. -->
+  <div class="band band--plain paragraph paragraph--info_cards" id="caterers">
     <div class="wrap section">
-      <div class="dl-head"><p class="eyebrow">Free resources</p><h2>Campaign posters and logos</h2><p class="lede">Posters, the selfie frame, an email signature and the campaign logos in English and Welsh. Everything else, including the Bygone Days, VIP Day and MP Invite files, is in the <a href="#nsmw-resources">resource library</a>.</p></div>
-      <ul class="dl-grid">
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2025/09/NSMW-2026-Launch-Poster-A4P2pp.pdf" aria-label="Download NSMW 2026 Launch Poster A4, English, PDF, 674.88 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Launch Poster A4</span><span class="dl-meta"><span>PDF, 674.88 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Get-Involved-Poster-A4P.pdf" aria-label="Download NSMW 2026 Get Involved Poster A4, English, PDF, 287.31 KB"><span class="dl-thumb"><img src="img/nsmw/dl-get-involved-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Get Involved Poster A4</span><span class="dl-meta"><span>PDF, 287.31 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Logo-Campaign.jpg" aria-label="Download NSMW 2026 Campaign Logo, English, JPG, 358.76 KB"><span class="dl-thumb"><img src="img/nsmw/dl-campaign-logo-en.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Campaign Logo</span><span class="dl-meta"><span>JPG, 358.76 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/10/NSMW-2026-Logo-Cymru-NEW.png" aria-label="Download NSMW 2026 Campaign Logo, Welsh, PNG, 1.40 MB"><span class="dl-thumb"><img src="img/nsmw/dl-campaign-logo-cy.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Campaign Logo</span><span class="dl-meta"><span>PNG, 1.40 MB</span><abbr class="chip chip--soft" title="Welsh">CY</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Logo-TSFP_NSMW.jpg" aria-label="Download The School Food People NSMW 2026 Logo, English, JPG, 136.52 KB"><span class="dl-thumb"><img src="img/nsmw/dl-tsfp-logo-en.webp" alt="" width="480" height="393" loading="lazy"></span><span class="dl-title">The School Food People NSMW 2026 Logo</span><span class="dl-meta"><span>JPG, 136.52 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/10/NSMW-2026-Logo-TSFP_NSMW-Cymru.png" aria-label="Download The School Food People NSMW 2026 Logo, Welsh, PNG, 76.01 KB"><span class="dl-thumb"><img src="img/nsmw/dl-tsfp-logo-cy.webp" alt="" width="480" height="393" loading="lazy"></span><span class="dl-title">The School Food People NSMW 2026 Logo</span><span class="dl-meta"><span>PNG, 76.01 KB</span><abbr class="chip chip--soft" title="Welsh">CY</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Selfie-Frame-A2L.pdf" aria-label="Download NSMW 2026 Selfie Frame A2, English, PDF, 1.40 MB"><span class="dl-thumb"><img src="img/nsmw/dl-selfie-frame.webp" alt="" width="480" height="339" loading="lazy"></span><span class="dl-title">NSMW 2026 Selfie Frame A2</span><span class="dl-meta"><span>PDF, 1.40 MB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Email-Footer.jpg" aria-label="Download NSMW 2026 Email Signature, English, JPG, 190.06 KB"><span class="dl-thumb"><img src="img/nsmw/dl-email-signature.webp" alt="" width="480" height="168" loading="lazy"></span><span class="dl-title">NSMW 2026 Email Signature</span><span class="dl-meta"><span>JPG, 190.06 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional), field_title, field_text (optional), field_items (download_item: field_media_document, field_thumbnail (optional; image files make their own), field_title, field_language) -->
-  <div class="band band--plain paragraph paragraph--downloads">
-    <div class="wrap section">
-      <div class="dl-head"><h2>Launch Day</h2></div>
-      <ul class="dl-grid">
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-LaunchDay-Competition-Poster.pdf" aria-label="Download Launch Day Competition Poster, English, PDF, 286.85 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-competition-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Launch Day Competition Poster</span><span class="dl-meta"><span>PDF, 286.85 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-LaunchDay-Graphic.jpg" aria-label="Download Launch Day Graphic, English, JPG, 71.74 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-graphic.webp" alt="" width="480" height="95" loading="lazy"></span><span class="dl-title">Launch Day Graphic</span><span class="dl-meta"><span>JPG, 71.74 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/Launch-day-open-belly.docx" aria-label="Download Launch Day Open Belly Poster, English, DOCX, 280.58 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Launch Day Open Belly Poster</span><span class="dl-meta"><span>DOCX, 280.58 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-LaunchDay-Social-Media.jpg" aria-label="Download Launch Day Social Post, English, JPG, 972.65 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-social.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Launch Day Social Post</span><span class="dl-meta"><span>JPG, 972.65 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional), field_title, field_text (optional), field_items (download_item: field_media_document, field_thumbnail (optional; image files make their own), field_title, field_language) -->
-  <div class="band band--plain paragraph paragraph--downloads">
-    <div class="wrap section">
-      <div class="dl-head"><h2>The Great Roastathon</h2></div>
-      <ul class="dl-grid">
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-ActivitySheet.pdf" aria-label="Download Roastathon Activity Sheet, English, PDF, 748.41 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-activity-sheet.webp" alt="" width="480" height="339" loading="lazy"></span><span class="dl-title">Roastathon Activity Sheet</span><span class="dl-meta"><span>PDF, 748.41 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-Promo-Poster.pdf" aria-label="Download Roastathon Promo Poster, English, PDF, 256.55 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-promo-poster.webp" alt="" width="340" height="480" loading="lazy"></span><span class="dl-title">Roastathon Promo Poster</span><span class="dl-meta"><span>PDF, 256.55 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/Roastathon-open-belly.docx" aria-label="Download Roastathon Open Belly Poster, English, DOCX, 137.07 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Roastathon Open Belly Poster</span><span class="dl-meta"><span>DOCX, 137.07 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-Social-Media.jpg" aria-label="Download Roastathon Social Media Post, English, JPG, 167.71 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-social.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Roastathon Social Media Post</span><span class="dl-meta"><span>JPG, 167.71 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-Sticker.jpg" aria-label="Download Roastathon Sticker, English, JPG, 81.11 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-sticker.webp" alt="" width="473" height="473" loading="lazy"></span><span class="dl-title">Roastathon Sticker</span><span class="dl-meta"><span>JPG, 81.11 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional), field_title, field_text (optional), field_items (download_item: field_media_document, field_thumbnail (optional; image files make their own), field_title, field_language) -->
-  <div class="band band--plain paragraph paragraph--downloads">
-    <div class="wrap section">
-      <div class="dl-head"><h2>Earth Day</h2></div>
-      <ul class="dl-grid">
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-EarthDay-Social-Media.jpg" aria-label="Download Earth Day Social Post, English, JPG, 194.85 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earth-day-social.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Earth Day Social Post</span><span class="dl-meta"><span>JPG, 194.85 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-EarthDay-Sticker.png" aria-label="Download Earth Day Sticker, English, PNG, 227.06 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earth-day-sticker.webp" alt="" width="472" height="472" loading="lazy"></span><span class="dl-title">Earth Day Sticker</span><span class="dl-meta"><span>PNG, 227.06 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      </ul>
-    </div>
-  </div>
-  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button). The button links to the Competition node. -->
-  <div class="wrap section section--cta paragraph paragraph--call_to_action">
-    <div class="cta-band">
-      <div><h2>The Big Dining Room Makeover</h2><p>One school in England or Wales wins &pound;1,200 of design and print to refresh its dining counter. Entries closed on Friday 27 November 2026, and the winner is due to be announced in early December.</p></div>
-      <div class="btn-row"><a class="btn btn--white" href="#nsmw-makeover">Competition details <svg><use href="#i-arrow"/></svg></a></div>
-    </div>
-  </div>
-
-  <!-- Paragraph: image_gallery (NEW type (proposed)) · fields: field_subtitle, field_title, field_text, field_paragraph_button, field_images (media, multiple; each image's alt text and caption come from the media item).
-       Thumbnails open a photo viewer (native dialog) with previous and next buttons, arrow keys and Esc. -->
-  <div class="band paragraph paragraph--image_gallery">
-    <div class="wrap section">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">NSMW 120 Gallery</p>
-          <h2 class="rule">120 years, 120 people</h2>
-          <p class="lede" style="margin:22px 0 0">People across the sector nominated colleagues who make a difference to school food every day. Here are 12 of them.</p>
-        </div>
-        <a class="btn btn--outline" href="#nsmw-120-gallery">See the NSMW 120 Gallery <svg><use href="#i-arrow"/></svg></a>
-      </div>
-      <ul class="gallery-grid">
-        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-sara-higgins.webp" data-w="1200" data-h="1600" data-caption="Sara Higgins, Head of Kitchen, Eastern Education Group"><img src="img/nsmw/gallery-sara-higgins-thumb.webp" alt="Sara Higgins and two kitchen colleagues wearing reindeer antler headbands" width="600" height="800" loading="lazy"></button></li>
-        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-clare-carr-duff.webp" data-w="900" data-h="968" data-caption="Clare Carr-Duff, Kitchen Auditor, Bolton Council"><img src="img/nsmw/gallery-clare-carr-duff-thumb.webp" alt="Portrait of Clare Carr-Duff" width="600" height="645" loading="lazy"></button></li>
-        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-tracey.webp" data-w="1020" data-h="1360" data-caption="Tracey, Kitchen Manager, The Big Fresh Catering Company"><img src="img/nsmw/gallery-tracey-thumb.webp" alt="Tracey waving in a dining hall decorated for Christmas" width="600" height="800" loading="lazy"></button></li>
-        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-lorraine-white.webp" data-w="1020" data-h="765" data-caption="Lorraine White, Catering Supervisor, Impact Food Group"><img src="img/nsmw/gallery-lorraine-white-thumb.webp" alt="Lorraine White behind a counter laid out with cakes and pastries" width="600" height="450" loading="lazy"></button></li>
-        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-duygu-dee-karakus.webp" data-w="836" data-h="1200" data-caption="Duygu Dee Karakus, School Chef, Big Fresh Catering"><img src="img/nsmw/gallery-duygu-dee-karakus-thumb.webp" alt="Portrait of Duygu Dee Karakus in chef&rsquo;s whites" width="600" height="861" loading="lazy"></button></li>
-        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-victoria-howe.webp" data-w="1140" data-h="1314" data-caption="Victoria Howe, Founder and Director, The Farm Kitchen"><img src="img/nsmw/gallery-victoria-howe-thumb.webp" alt="Victoria Howe smiling at her desk" width="600" height="692" loading="lazy"></button></li>
-        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-nikita-baldwin.webp" data-w="900" data-h="1600" data-caption="Nikita Baldwin, Kitchen Manager, The Pantry"><img src="img/nsmw/gallery-nikita-baldwin-thumb.webp" alt="Nikita Baldwin in a chef&rsquo;s hat and jacket in a school kitchen" width="600" height="1067" loading="lazy"></button></li>
-        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-ian-morgan.webp" data-w="900" data-h="1197" data-caption="Ian Morgan, Partnership Development Chef, Impact Food Group"><img src="img/nsmw/gallery-ian-morgan-thumb.webp" alt="Ian Morgan taking a selfie in a school kitchen" width="600" height="798" loading="lazy"></button></li>
-        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-barry-dovell.webp" data-w="1080" data-h="1440" data-caption="Barry Dovell, Catering Manager, Local Food Links"><img src="img/nsmw/gallery-barry-dovell-thumb.webp" alt="Barry Dovell sitting at a laptop" width="600" height="800" loading="lazy"></button></li>
-        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-erin-ward.webp" data-w="1080" data-h="712" data-caption="Erin Ward, Chef Manager, Impact Food Group"><img src="img/nsmw/gallery-erin-ward-thumb.webp" alt="Erin Ward with two colleagues at the LACA Awards for Excellence" width="600" height="396" loading="lazy"></button></li>
-        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-fong-pheah.webp" data-w="1080" data-h="1395" data-caption="Fong Pheah, Sous Chef, Aspens Services"><img src="img/nsmw/gallery-fong-pheah-thumb.webp" alt="Fong Pheah in a chef&rsquo;s jacket and Santa hat" width="600" height="775" loading="lazy"></button></li>
-        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-moises-catalan.webp" data-w="1065" data-h="1600" data-caption="Moises Catalan, Executive Chef, Olive Dining"><img src="img/nsmw/gallery-moises-catalan-thumb.webp" alt="Moises Catalan holding a tray of food" width="600" height="902" loading="lazy"></button></li>
-      </ul>
-    </div>
-    <dialog class="bio-dialog lightbox" aria-label="Photo viewer">
-      <button type="button" class="bio-close" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-      <figure class="lb-figure"><img class="lb-img" src="data:," alt=""></figure>
-      <div class="lb-bar">
-        <p class="lb-caption"></p>
-        <div class="lb-nav">
-          <span class="lb-count" aria-live="polite"></span>
-          <button type="button" data-step="-1" aria-label="Previous photo"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
-          <button type="button" data-step="1" aria-label="Next photo"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
-        </div>
-      </div>
-    </dialog>
-  </div>
-</section>
-
-<!-- NSMW-PAGES:START (generated basic pages for National School Meals Week) -->
-<!-- ================= PAGE: NSMW GET INVOLVED (basic page) ================= -->
-<section class="view view--page view--nsmw" data-view="nsmw-get-involved" hidden>
-  <!-- Basic page /national-school-meals-week/get-involved. Page header (not a paragraph): title, field_subtitle (eyebrow), body summary -->
-  <div class="band gradient-band" style="margin-top:28px">
-    <div class="wrap hero">
-      <a class="back-link" href="#nsmw"><svg aria-hidden="true"><use href="#i-left"/></svg>National School Meals Week</a>
-      <p class="eyebrow">National School Meals Week</p>
-      <h1>Get involved</h1>
-      <div class="prose lede"><p>NSMW 2026 ran from 9 to 13 November. Thank you to everyone who took part. Anyone with an interest in school food can join in, and many of the ideas below work all year.</p></div>
-      <!-- NSMW-MENU:nsmw-get-involved -->
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week) placed in the page header of every NSMW page; the active trail marks the current item with aria-current. Separate from the Show & Forum edition tabs. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-2026">NSMW 2026</a><a href="#nsmw-get-involved" aria-current="page">Get involved</a><a href="#nsmw-resources">Resources</a><a href="#nsmw-zones">Zones</a><a href="#nsmw-news">News</a><a href="#nsmw-faq">FAQ</a><a href="#nsmw-120-gallery">NSMW 120 Gallery</a><a href="#nsmw-makeover">Makeover</a><a href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact</a></nav>
-      <!-- /NSMW-MENU -->
-    </div>
-  </div>
-
-  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel) · fields: field_subtitle, field_title, field_info_cards (info_card: icon, field_title, field_text, buttons) -->
-  <div class="band band--plain paragraph paragraph--info_cards">
-    <div class="wrap section">
-      <div class="section-head"><div><p class="eyebrow">How to take part</p><h2 class="rule">Ways to join in</h2></div></div>
+      <div class="section-head"><div><p class="eyebrow">For caterers and schools</p><h2 class="rule">Caterers and schools</h2><p class="lede" style="margin:22px 0 0">Thank you for running special events in your dining rooms during NSMW 2026. You helped make it a great success.</p></div></div>
       <div class="info-grid">
         <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-school"/></svg>Caterers and schools</h3>
-          <ul><li>Run special events during the week: use our theme days or create your own.</li><li>Download the <a href="#nsmw-resources">free resources</a> and edit them to suit your events.</li><li>Share photos and stories of your service on social media.</li><li>Send us stories for the website.</li><li>Invite your local MP, VIPs and other guests for a special meal to show how good school meals are.</li></ul>
-          <a class="edition-link" href="#nsmw-zones-caterers">Caterers and schools zone <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <h3><svg aria-hidden="true"><use href="#i-school"/></svg>How to take part</h3>
+          <ul><li>Run special events during the week: use our theme days or create your own.</li><li>Download the <a href="#nsmw-resources">free resources</a> and edit them to suit your events.</li><li>Invite your local MP, VIPs and other guests for a special meal to show how good school meals are.</li><li>Share photos and stories of your service on social media.</li><li>Send us stories for the website.</li></ul>
         </div>
         <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-users"/></svg>Parents and carers</h3>
-          <ul><li>Send your child for a school lunch during the week. It is a good way to try school meals again if you haven&rsquo;t for a while.</li><li>Ask your child what has been happening at school during the week, and share their stories with us.</li></ul>
-          <a class="edition-link" href="#nsmw-zones-parent">Parent zone <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <h3><svg aria-hidden="true"><use href="#i-images"/></svg>Free resources</h3>
+          <p>Posters, activity sheets, letters, menus and recipe ideas, most of them free to edit.</p>
+          <a class="edition-link" href="#nsmw-resources">Browse the resources <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel), still part of the caterers and schools section · fields: field_subtitle, field_title, field_info_cards (info_card: icon, field_title, field_text, buttons) -->
+  <div class="band paragraph paragraph--info_cards">
+    <div class="wrap section">
+      <div class="section-head"><div><p class="eyebrow">Caterers and schools</p><h2 class="rule">Promote school food all year round</h2></div></div>
+      <div class="info-grid">
+        <div class="info-card paragraph paragraph--info_card">
+          <h3><svg aria-hidden="true"><use href="#i-bulb"/></svg>Theme days made easy</h3>
+          <p>Theme days don&rsquo;t need extra time or expense. Tweak existing menus, rename dishes and add free activities to make your event fun and simple to run. Dressing up yourselves and the servery always adds to the day.</p>
         </div>
         <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-bulb"/></svg>Pupils</h3>
-          <ul><li>Stay for a school lunch during the week and join in the fun.</li><li>Enjoy the activities.</li><li>Tell your parents how good school meals really are.</li></ul>
-          <a class="edition-link" href="#nsmw-zones-student">Student zone <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <h3><svg aria-hidden="true"><use href="#i-cal"/></svg>A themed calendar</h3>
+          <p>The School Food People&rsquo;s themed calendar has 12 themes you can add to your plans or use for a longer campaign.</p>
+          <a class="edition-link" href="#res-themed">Themed resources <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-stand"/></svg>Suppliers to the industry</h3>
+          <h3><svg aria-hidden="true"><use href="#i-globe"/></svg>Use social media</h3>
+          <p>Most people use social media every day. Use pictures of your food and events to catch attention, use the hashtags and tag The School Food People on every post. Encourage parents and staff to share too, and we can share and help promote your events.</p>
+        </div>
+        <div class="info-card paragraph paragraph--info_card">
+          <h3><svg aria-hidden="true"><use href="#i-school"/></svg>Activities for wet lunchtimes</h3>
+          <p>NSMW is always in November, when schools often need activities for wet lunchtimes. The resource library has activities and information leaflets to download and complete in lessons or at lunchtime.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel) · fields: field_subtitle, field_title, field_text, field_info_cards (info_card: icon, field_title, field_text, buttons).
+       From the Get involved page and the old Parent zone. The id is a fragment target for the jump links. -->
+  <div class="band band--plain paragraph paragraph--info_cards" id="parents">
+    <div class="wrap section">
+      <div class="section-head"><div><p class="eyebrow">For parents and carers</p><h2 class="rule">Parents and carers</h2><p class="lede" style="margin:22px 0 0">Thank you for sending your child for a school meal during NSMW 2026. You helped make it a great success.</p></div></div>
+      <div class="info-grid">
+        <div class="info-card paragraph paragraph--info_card">
+          <h3><svg aria-hidden="true"><use href="#i-users"/></svg>How to take part</h3>
+          <ul><li>Send your child for a school lunch during the week. It is a good way to try school meals again if you haven&rsquo;t for a while.</li><li>Ask your child what has been happening at school during the week, and share their stories with us.</li><li>Spread the word on social media.</li></ul>
+        </div>
+        <div class="info-card paragraph paragraph--info_card">
+          <h3><svg aria-hidden="true"><use href="#i-cal"/></svg>Get involved all year round</h3>
+          <p>School meals contain more fresh, local food than ever, and school menus often show logos and accreditations for local and British produce. The resource library has free activities and recipe ideas that can help at mealtimes and introduce your children to new tastes. Many resources are for school caterers, but some are designed for parents.</p>
+          <a class="edition-link" href="#nsmw-resources">Browse the resources <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel) · fields: field_subtitle, field_title, field_text, field_info_cards (info_card: icon, field_title, field_text, buttons).
+       From the Get involved page and the old Student zone. The id is a fragment target for the jump links. -->
+  <div class="band paragraph paragraph--info_cards" id="pupils">
+    <div class="wrap section">
+      <div class="section-head"><div><p class="eyebrow">For pupils</p><h2 class="rule">Pupils</h2><p class="lede" style="margin:22px 0 0">Thank you for visiting the dining room during NSMW 2026. You helped make it a great success.</p></div></div>
+      <div class="info-grid">
+        <div class="info-card paragraph paragraph--info_card">
+          <h3><svg aria-hidden="true"><use href="#i-bulb"/></svg>How to take part</h3>
+          <ul><li>Stay for a school lunch during the week and join in the fun.</li><li>Enjoy the activities.</li><li>Tell your parents how good school meals really are.</li><li>Spread the word on social media.</li></ul>
+        </div>
+        <div class="info-card paragraph paragraph--info_card">
+          <h3><svg aria-hidden="true"><use href="#i-cal"/></svg>120 years of school meals</h3>
+          <p>See the theme days, resources and people from NSMW 2026.</p>
+          <a class="edition-link" href="#nsmw-2026">See NSMW 2026 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel) · fields: field_subtitle, field_title, field_text, field_info_cards (info_card: icon, field_title, field_text, buttons).
+       From the Get involved page. The id is a fragment target for the jump links. -->
+  <div class="band band--plain paragraph paragraph--info_cards" id="suppliers">
+    <div class="wrap section">
+      <div class="section-head"><div><p class="eyebrow">For suppliers</p><h2 class="rule">Suppliers to the industry</h2></div></div>
+      <div class="info-grid">
+        <div class="info-card paragraph paragraph--info_card">
+          <h3><svg aria-hidden="true"><use href="#i-stand"/></svg>How to take part</h3>
           <ul><li>Download the logos and email signatures and share them with your customers.</li><li>Share stories and encourage others to take part.</li><li>Spread the word on social media.</li></ul>
+        </div>
+        <div class="info-card paragraph paragraph--info_card">
+          <h3><svg aria-hidden="true"><use href="#i-phone"/></svg>Packages for suppliers</h3>
           <p>Suppliers who want to take part can call 0333 005 0226 to hear about the packages available.</p>
         </div>
       </div>
@@ -2341,136 +2355,39 @@ our range frameworks provide a fully compliant way to source all of your caterin
     </div>
   </div>
 
-  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button) -->
-  <div class="wrap section section--cta paragraph paragraph--call_to_action">
-    <div class="cta-band">
-      <div><h2>Free resources</h2><p>Posters, activity sheets, logos and recipe ideas. Many are not tied to a date, so you can use them all year.</p></div>
-      <div class="btn-row"><a class="btn btn--white" href="#nsmw-resources">Browse the resources <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    </div>
-  </div>
 </section>
 
-<!-- ================= PAGE: NSMW RESOURCES (basic page, resource library) ================= -->
-<section class="view view--page view--nsmw" data-view="nsmw-resources" hidden>
-  <!-- Basic page /national-school-meals-week/resources (replaces the old site's Resources page and its 7 category pages). Page header (not a paragraph): title, field_subtitle (eyebrow), body summary -->
+
+<!-- ================= PAGE: NSMW RESOURCES TAB (basic page, year-round resource library) ================= -->
+<!-- Basic page /national-school-meals-week/resources (replaces the old site's Resources page and its category pages). The yearly materials live on the Event node. -->
+<section class="view view--nsmw-section" data-view="nsmw-resources" hidden>
+  <!-- Block: NSMW section header. One custom block (block_content, fields: field_subtitle, field_title, field_text) placed in the header region of the three NSMW section pages:
+       Overview, Get involved and Resources. It is identical on all three; each node's own title is hidden here and shows as the h2 at the top of its content. -->
   <div class="band gradient-band" style="margin-top:28px">
     <div class="wrap hero">
-      <a class="back-link" href="#nsmw"><svg aria-hidden="true"><use href="#i-left"/></svg>National School Meals Week</a>
-      <p class="eyebrow">National School Meals Week</p>
-      <h1>Resources</h1>
-      <div class="prose lede"><p>Free materials to promote National School Meals Week, theme days and other events. Many are not tied to a date, so you can use them all year, and many come in English and Welsh.</p></div>
-      <!-- NSMW-MENU:nsmw-resources -->
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week) placed in the page header of every NSMW page; the active trail marks the current item with aria-current. Separate from the Show & Forum edition tabs. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-2026">NSMW 2026</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources" aria-current="page">Resources</a><a href="#nsmw-zones">Zones</a><a href="#nsmw-news">News</a><a href="#nsmw-faq">FAQ</a><a href="#nsmw-120-gallery">NSMW 120 Gallery</a><a href="#nsmw-makeover">Makeover</a><a href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact</a></nav>
-      <!-- /NSMW-MENU -->
+      <p class="eyebrow">Campaign</p>
+      <h1>National School Meals Week</h1>
+      <div class="prose lede"><p>Every November, schools and caterers across the UK celebrate school meals and the people who cook them.</p></div>
+      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week, 3 items) placed directly under the section header on the same three pages;
+           the active trail marks the current item with aria-current. The 2026 Event page and the Makeover Competition page do not show it. -->
+      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources" aria-current="page">Resources</a></nav>
     </div>
   </div>
 
-  <!-- Page body (formatted text, not a paragraph): links to the categories below. In Drupal these are fragment links (#theme-days) to ids set on the downloads
-       paragraphs that start each category; the prototype registers each id in ANCHOR_OWNER so the hash router scrolls to it. -->
+  <!-- Page body (formatted text, not a paragraph): the node title as h2, an intro and links to the categories below. In Drupal these are fragment links (#theme-days) to ids
+       set on the downloads paragraphs that start each category; the prototype registers each id in ANCHOR_OWNER so the hash router scrolls to it. -->
   <div class="band band--plain">
     <div class="wrap section" style="padding-bottom:40px">
-      <nav aria-label="Resource categories"><ul class="jump-links"><li><a href="#res-2026-support">NSMW 2026 support material</a></li><li><a href="#res-theme-days">NSMW 2026 theme days and activities</a></li><li><a href="#res-supplier">Supplier support to serve hot school lunches</a></li><li><a href="#res-themed">Themed resources</a></li><li><a href="#res-past-theme-days">Past NSMW theme days</a></li><li><a href="#res-general">General themed resources</a></li><li><a href="#res-recipe-book">Let&rsquo;s Get Cooking recipe book</a></li></ul></nav>
+      <div class="section-head"><div><h2 class="rule">Resources</h2><p class="lede" style="margin:22px 0 0">Free materials for theme days and other events. Many are not tied to a date, so you can use them all year, and many come in English and Welsh.</p></div></div>
+      <nav aria-label="Resource categories"><ul class="jump-links"><li><a href="#res-supplier">Supplier support to serve hot school lunches</a></li><li><a href="#res-themed">Themed resources</a></li><li><a href="#res-past-theme-days">Past NSMW theme days</a></li><li><a href="#res-general">General themed resources</a></li><li><a href="#res-recipe-book">Let&rsquo;s Get Cooking recipe book</a></li></ul></nav>
     </div>
   </div>
 
-  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
-  <div class="band band--plain paragraph paragraph--downloads dl-start" id="res-2026-support">
-    <div class="wrap section">
-      <div class="section-head"><div><h2 class="rule">NSMW 2026 support material</h2><p class="lede" style="margin:22px 0 0">Posters, logos, social media graphics and editable open belly posters for NSMW 2026. The campaign logos come in English and Welsh.</p></div></div>
-      <ul class="dl-grid">
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2025/09/NSMW-2026-Launch-Poster-A4P2pp.pdf" aria-label="Download NSMW 2026 Launch Poster A4, English, PDF, 674.88 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Launch Poster A4</span><span class="dl-meta"><span>PDF, 674.88 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Email-Footer.jpg" aria-label="Download NSMW 2026 Email Signature, English, JPG, 190.06 KB"><span class="dl-thumb"><img src="img/nsmw/dl-email-signature.webp" alt="" width="480" height="168" loading="lazy"></span><span class="dl-title">NSMW 2026 Email Signature</span><span class="dl-meta"><span>JPG, 190.06 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Get-Involved-Poster-A4P.pdf" aria-label="Download NSMW 2026 Get Involved Poster A4, English, PDF, 287.31 KB"><span class="dl-thumb"><img src="img/nsmw/dl-get-involved-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Get Involved Poster A4</span><span class="dl-meta"><span>PDF, 287.31 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/letsgetcooking-open-belly.docx" aria-label="Download NSMW 2026 Let&rsquo;s Get Cooking Open Belly A4, English, DOCX, 156.67 KB"><span class="dl-thumb"><img src="img/nsmw/dl-letsgetcooking-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Let&rsquo;s Get Cooking Open Belly A4</span><span class="dl-meta"><span>DOCX, 156.67 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Logo-Campaign.jpg" aria-label="Download NSMW 2026 Campaign Logo, English, JPG, 358.76 KB"><span class="dl-thumb"><img src="img/nsmw/dl-campaign-logo-en.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Campaign Logo</span><span class="dl-meta"><span>JPG, 358.76 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Logo-TSFP_NSMW.jpg" aria-label="Download NSMW 2026 The School Food People Logo, English, JPG, 136.52 KB"><span class="dl-thumb"><img src="img/nsmw/dl-tsfp-logo-en.webp" alt="" width="480" height="393" loading="lazy"></span><span class="dl-title">NSMW 2026 The School Food People Logo</span><span class="dl-meta"><span>JPG, 136.52 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-One-Big-Share-A6P.jpg" aria-label="Download NSMW 2026 One Big Share A6, English, JPG, 107.50 KB"><span class="dl-thumb"><img src="img/nsmw/dl-one-big-share-a6p.webp" alt="" width="340" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 One Big Share A6</span><span class="dl-meta"><span>JPG, 107.50 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW26-open-belly-poster.docx" aria-label="Download NSMW 2026 Open Belly Poster A4, English, DOCX, 156.73 KB"><span class="dl-thumb"><img src="img/nsmw/dl-open-belly-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Open Belly Poster A4</span><span class="dl-meta"><span>DOCX, 156.73 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Selfie-Frame-A2L.pdf" aria-label="Download NSMW 2026 Selfie Frame A2, English, PDF, 1.40 MB"><span class="dl-thumb"><img src="img/nsmw/dl-selfie-frame.webp" alt="" width="480" height="339" loading="lazy"></span><span class="dl-title">NSMW 2026 Selfie Frame A2</span><span class="dl-meta"><span>PDF, 1.40 MB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Social-Media-Generic.jpg" aria-label="Download NSMW 2026 Social Media, English, JPG, 156.74 KB"><span class="dl-thumb"><img src="img/nsmw/dl-social-media-generic.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Social Media</span><span class="dl-meta"><span>JPG, 156.74 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/10/NSMW-2026-Logo-Cymru-NEW.png" aria-label="Download NSMW 2026 Campaign Logo, Welsh, PNG, 1.40 MB"><span class="dl-thumb"><img src="img/nsmw/dl-campaign-logo-cy.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Campaign Logo</span><span class="dl-meta"><span>PNG, 1.40 MB</span><abbr class="chip chip--soft" title="Welsh">CY</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/10/NSMW-2026-Logo-TSFP_NSMW-Cymru.png" aria-label="Download NSMW 2026 The School Food People Logo, Welsh, PNG, 76.01 KB"><span class="dl-thumb"><img src="img/nsmw/dl-tsfp-logo-cy.webp" alt="" width="480" height="393" loading="lazy"></span><span class="dl-title">NSMW 2026 The School Food People Logo</span><span class="dl-meta"><span>PNG, 76.01 KB</span><abbr class="chip chip--soft" title="Welsh">CY</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
-  <div class="band band--plain paragraph paragraph--downloads dl-start" id="res-theme-days">
-    <div class="wrap section">
-      <div class="section-head"><div><h2 class="rule">NSMW 2026 theme days and activities</h2><p class="lede" style="margin:22px 0 0">Activity sheets, posters, stickers and social media posts for each theme day, and a letter to invite your MP.</p></div></div>
-      <div class="dl-head"><h3>Launch Day</h3></div>
-      <ul class="dl-grid">
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-LaunchDay-Competition-Poster.pdf" aria-label="Download Launch Day Competition Poster, English, PDF, 286.85 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-competition-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Launch Day Competition Poster</span><span class="dl-meta"><span>PDF, 286.85 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-LaunchDay-Graphic.jpg" aria-label="Download Launch Day Graphic, English, JPG, 71.74 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-graphic.webp" alt="" width="480" height="95" loading="lazy"></span><span class="dl-title">Launch Day Graphic</span><span class="dl-meta"><span>JPG, 71.74 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/Launch-day-open-belly.docx" aria-label="Download Launch Day Open Belly Poster, English, DOCX, 280.58 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Launch Day Open Belly Poster</span><span class="dl-meta"><span>DOCX, 280.58 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-LaunchDay-Social-Media.jpg" aria-label="Download Launch Day Social Post, English, JPG, 972.65 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-social.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Launch Day Social Post</span><span class="dl-meta"><span>JPG, 972.65 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
-  <div class="band band--plain paragraph paragraph--downloads">
-    <div class="wrap section">
-      <div class="dl-head"><h3>Bygone Days</h3></div>
-      <ul class="dl-grid">
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-BygoneDays-Activity-Sheet.pdf" aria-label="Download Bygone Days Activity Sheet, English, PDF, 413.41 KB"><span class="dl-thumb"><img src="img/nsmw/dl-bygonedays-activity-sheet.webp" alt="" width="480" height="339" loading="lazy"></span><span class="dl-title">Bygone Days Activity Sheet</span><span class="dl-meta"><span>PDF, 413.41 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/Bygone-days-open-belly.docx" aria-label="Download Bygone Days Open Belly, English, DOCX, 153.11 KB"><span class="dl-thumb"><img src="img/nsmw/dl-bygone-days-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Bygone Days Open Belly</span><span class="dl-meta"><span>DOCX, 153.11 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-BygoneDays-Promo-Poster.pdf" aria-label="Download Bygone Days Promo Poster, English, PDF, 346.90 KB"><span class="dl-thumb"><img src="img/nsmw/dl-bygonedays-promo-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Bygone Days Promo Poster</span><span class="dl-meta"><span>PDF, 346.90 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-BygoneDays-Social-Media.jpg" aria-label="Download Bygone Days Social Post, English, JPG, 187.83 KB"><span class="dl-thumb"><img src="img/nsmw/dl-bygonedays-social-media.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Bygone Days Social Post</span><span class="dl-meta"><span>JPG, 187.83 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-BygoneDays-Sticker.png" aria-label="Download Bygone Days Sticker, English, PNG, 198.51 KB"><span class="dl-thumb"><img src="img/nsmw/dl-bygonedays-sticker.webp" alt="" width="473" height="473" loading="lazy"></span><span class="dl-title">Bygone Days Sticker</span><span class="dl-meta"><span>PNG, 198.51 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
-  <div class="band band--plain paragraph paragraph--downloads">
-    <div class="wrap section">
-      <div class="dl-head"><h3>The Great Roastathon</h3></div>
-      <ul class="dl-grid">
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-ActivitySheet.pdf" aria-label="Download Roastathon Activity Sheet, English, PDF, 748.41 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-activity-sheet.webp" alt="" width="480" height="339" loading="lazy"></span><span class="dl-title">Roastathon Activity Sheet</span><span class="dl-meta"><span>PDF, 748.41 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/Roastathon-open-belly.docx" aria-label="Download Roastathon Open Belly Poster, English, DOCX, 137.07 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Roastathon Open Belly Poster</span><span class="dl-meta"><span>DOCX, 137.07 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-Promo-Poster.pdf" aria-label="Download Roastathon Promo Poster, English, PDF, 256.55 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-promo-poster.webp" alt="" width="340" height="480" loading="lazy"></span><span class="dl-title">Roastathon Promo Poster</span><span class="dl-meta"><span>PDF, 256.55 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-Social-Media.jpg" aria-label="Download Roastathon Social Media Post, English, JPG, 167.71 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-social.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Roastathon Social Media Post</span><span class="dl-meta"><span>JPG, 167.71 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-Sticker.jpg" aria-label="Download Roastathon Sticker, English, JPG, 81.11 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-sticker.webp" alt="" width="473" height="473" loading="lazy"></span><span class="dl-title">Roastathon Sticker</span><span class="dl-meta"><span>JPG, 81.11 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
-  <div class="band band--plain paragraph paragraph--downloads">
-    <div class="wrap section">
-      <div class="dl-head"><h3>Earth Day</h3></div>
-      <ul class="dl-grid">
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-EarthDay-Activity-Sheet.pdf" aria-label="Download Earth Day Activity Sheet, English, PDF, 502.80 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earthday-activity-sheet.webp" alt="" width="480" height="339" loading="lazy"></span><span class="dl-title">Earth Day Activity Sheet</span><span class="dl-meta"><span>PDF, 502.80 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/Earth-Day-open-belly.docx" aria-label="Download Earth Day Open Belly, English, DOCX, 210.23 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earth-day-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Earth Day Open Belly</span><span class="dl-meta"><span>DOCX, 210.23 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-EarthDay-Promo-Poster.pdf" aria-label="Download Earth Day Promo Poster, English, PDF, 389.29 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earthday-promo-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Earth Day Promo Poster</span><span class="dl-meta"><span>PDF, 389.29 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-EarthDay-Social-Media.jpg" aria-label="Download Earth Day Social Post, English, JPG, 194.85 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earth-day-social.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Earth Day Social Post</span><span class="dl-meta"><span>JPG, 194.85 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-EarthDay-Sticker.png" aria-label="Download Earth Day Sticker, English, PNG, 227.06 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earth-day-sticker.webp" alt="" width="472" height="472" loading="lazy"></span><span class="dl-title">Earth Day Sticker</span><span class="dl-meta"><span>PNG, 227.06 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
-  <div class="band band--plain paragraph paragraph--downloads">
-    <div class="wrap section">
-      <div class="dl-head"><h3>VIP Day</h3></div>
-      <ul class="dl-grid">
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/VIP-open-belly.docx" aria-label="Download VIP Day Open Belly, English, DOCX, 176.18 KB"><span class="dl-thumb"><img src="img/nsmw/dl-vip-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">VIP Day Open Belly</span><span class="dl-meta"><span>DOCX, 176.18 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-VIPDay-Promo-Poster.pdf" aria-label="Download VIP Day Promo Poster, English, PDF, 208.44 KB"><span class="dl-thumb"><img src="img/nsmw/dl-vipday-promo-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">VIP Day Promo Poster</span><span class="dl-meta"><span>PDF, 208.44 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-VIPDay-Social-Media.jpg" aria-label="Download VIP Day Social Post, English, JPG, 199.52 KB"><span class="dl-thumb"><img src="img/nsmw/dl-vipday-social-media.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">VIP Day Social Post</span><span class="dl-meta"><span>JPG, 199.52 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-VIPDay-Sticker.jpg" aria-label="Download VIP Day Sticker, English, JPG, 87.77 KB"><span class="dl-thumb"><img src="img/nsmw/dl-vipday-sticker.webp" alt="" width="480" height="477" loading="lazy"></span><span class="dl-title">VIP Day Sticker</span><span class="dl-meta"><span>JPG, 87.77 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
-  <div class="band band--plain paragraph paragraph--downloads">
-    <div class="wrap section">
-      <div class="dl-head"><h3>MP Invite</h3></div>
-      <ul class="dl-grid">
-        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW26-MP-Invite.docx" aria-label="Download MP Invite, English, DOCX, 158.72 KB"><span class="dl-thumb"><img src="img/nsmw/dl-mp-invite.webp" alt="" width="340" height="480" loading="lazy"></span><span class="dl-title">MP Invite</span><span class="dl-meta"><span>DOCX, 158.72 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      </ul>
+  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button). Points to the yearly Event node, which carries that year's downloads. -->
+  <div class="wrap section section--cta paragraph paragraph--call_to_action">
+    <div class="cta-band">
+      <div><h2>Looking for NSMW 2026?</h2><p>Materials for NSMW 2026 are on the NSMW 2026 page: posters, logos, social media graphics and the files for each theme day.</p></div>
+      <div class="btn-row"><a class="btn btn--white" href="#nsmw-2026">See NSMW 2026 <svg><use href="#i-arrow"/></svg></a></div>
     </div>
   </div>
 
@@ -2779,424 +2696,177 @@ our range frameworks provide a fully compliant way to source all of your caterin
   </div>
 </section>
 
-<!-- ================= PAGE: NSMW ZONES (basic page, hub) ================= -->
-<section class="view view--page view--nsmw" data-view="nsmw-zones" hidden>
-  <!-- Basic page /national-school-meals-week/zones. Page header (not a paragraph): title, field_subtitle (eyebrow), body summary -->
+
+<!-- ================= PAGE: NSMW 2026 (Event node with paragraphs; a child page of NSMW, not a tab) ================= -->
+<!-- The existing Event node /events/national-school-meals-week-2026: title, body, field_start_date, field_end_date, field_images, field_attachment.
+     Proposal: add the existing paragraphs field (field_content) to the Event type. The downloads paragraphs below replace the plain field_attachment list.
+     It has its own header and a back link to the NSMW Overview, and no section menu: next year it is archived and the Overview features NSMW 2027. -->
+<section class="view view--campaign" data-view="nsmw-2026" hidden>
+  <!-- Event node fields (not a paragraph): title, field_start_date, field_end_date, field_images, body summary -->
   <div class="band gradient-band" style="margin-top:28px">
     <div class="wrap hero">
-      <a class="back-link" href="#nsmw"><svg aria-hidden="true"><use href="#i-left"/></svg>National School Meals Week</a>
-      <p class="eyebrow">National School Meals Week</p>
-      <h1>Zones</h1>
-      <div class="prose lede"><p>Pages for pupils, for parents and carers, and for caterers and schools.</p></div>
-      <!-- NSMW-MENU:nsmw-zones -->
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week) placed in the page header of every NSMW page; the active trail marks the current item with aria-current. Separate from the Show & Forum edition tabs. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-2026">NSMW 2026</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources">Resources</a><a href="#nsmw-zones" aria-current="page">Zones</a><a href="#nsmw-news">News</a><a href="#nsmw-faq">FAQ</a><a href="#nsmw-120-gallery">NSMW 120 Gallery</a><a href="#nsmw-makeover">Makeover</a><a href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact</a></nav>
-      <!-- /NSMW-MENU -->
-    </div>
-  </div>
-
-  <!-- Paragraph: icon_cards (existing type) · fields: field_subtitle, field_title, field_icon_cards (icon_card: field_icon, field_title, field_text, link). Needs the link field noted on the landing page. -->
-  <div class="band band--plain paragraph paragraph--icon_cards">
-    <div class="wrap section">
-      <div class="features">
-        <div class="feature paragraph paragraph--icon_card">
-          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-bulb"/></svg></div>
-          <h3>Student zone</h3>
-          <p>For pupils: how to join in during the week.</p>
-          <a class="edition-link" href="#nsmw-zones-student" style="margin-top:12px">Visit the student zone <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="split">
+        <div>
+          <a class="back-link" href="#nsmw"><svg aria-hidden="true"><use href="#i-left"/></svg>National School Meals Week</a>
+          <p class="eyebrow">Event</p>
+          <h1>National School Meals Week 2026</h1>
+          <ul class="meta-line">
+            <li><svg><use href="#i-cal"/></svg>Monday 9 to Friday 13 November 2026</li>
+            <li><svg><use href="#i-pin"/></svg>In schools across the UK</li>
+          </ul>
+          <div class="prose lede"><p>One Big Celebration: 120 years of school meals, with a theme for each day of the week.</p></div>
         </div>
-        <div class="feature paragraph paragraph--icon_card">
-          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
-          <h3>Parent zone</h3>
-          <p>For parents and carers: school meals during the week and all year.</p>
-          <a class="edition-link" href="#nsmw-zones-parent" style="margin-top:12px">Visit the parent zone <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="feature paragraph paragraph--icon_card">
-          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-school"/></svg></div>
-          <h3>Caterers and schools zone</h3>
-          <p>For caterers and schools: run the week and promote school food all year.</p>
-          <a class="edition-link" href="#nsmw-zones-caterers" style="margin-top:12px">Visit the caterers and schools zone <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
+        <div class="logo-panel"><img src="img/nsmw/campaign-logo.webp" alt="National School Meals Week 2026 One Big Celebration logo" width="900" height="900" style="width:min(100%, 320px)"></div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ================= PAGE: NSMW STUDENT ZONE (basic page) ================= -->
-<section class="view view--page view--nsmw" data-view="nsmw-zones-student" hidden>
-  <!-- Basic page /national-school-meals-week/zones/student-zone. Page header (not a paragraph): title, field_subtitle (eyebrow), body summary -->
-  <div class="band gradient-band" style="margin-top:28px">
-    <div class="wrap hero">
-      <a class="back-link" href="#nsmw-zones"><svg aria-hidden="true"><use href="#i-left"/></svg>Zones</a>
-      <p class="eyebrow">Zones</p>
-      <h1>Student zone</h1>
-      <div class="prose lede"><p>Thank you for visiting the dining room during NSMW 2026. You helped make it a great success.</p></div>
-      <!-- NSMW-MENU:nsmw-zones -->
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week) placed in the page header of every NSMW page; the active trail marks the current item with aria-current. Separate from the Show & Forum edition tabs. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-2026">NSMW 2026</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources">Resources</a><a href="#nsmw-zones" aria-current="page">Zones</a><a href="#nsmw-news">News</a><a href="#nsmw-faq">FAQ</a><a href="#nsmw-120-gallery">NSMW 120 Gallery</a><a href="#nsmw-makeover">Makeover</a><a href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact</a></nav>
-      <!-- /NSMW-MENU -->
-    </div>
-  </div>
-
-  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel) · fields: field_subtitle, field_title, field_info_cards (info_card: icon, field_title, field_text, buttons) -->
-  <div class="band band--plain paragraph paragraph--info_cards">
+  <!-- Event node body field (formatted text, not a paragraph) -->
+  <div class="band band--plain">
     <div class="wrap section">
-      <div class="info-grid">
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-cal"/></svg>About the week</h3>
-          <p>National School Meals Week is the one week of the year when we celebrate all that is great about school food. Each year has its own theme and events to get everyone enjoying school food. NSMW 2026 ran from 9 to 13 November and celebrated 120 years of school meals.</p>
-          <a class="edition-link" href="#nsmw-2026">NSMW 2026 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="split" style="align-items:start">
+        <div>
+          <p class="eyebrow">What&rsquo;s in store</p>
+          <h2 class="rule">120 years of school meals</h2>
+          <div class="prose lede" style="margin-top:22px">
+            <p>School lunches have supported children&rsquo;s education since the Education (Provision of Meals) Act 1906. For 2026 we asked schools and caterers to create their own week of celebrations and special events, with free resources for each theme day.</p>
+            <p>The School Food People planned to work with the regions to showcase schools each day, show how school meals have changed, and compare popular recipes from the past with a modern school lunch.</p>
+            <p>Schools that ran a week of events could enter the Big Dining Room Makeover to win &pound;1,200 towards refreshing their dining room. Stories were shared with #onebigshare, #NSMW26 and #nationalschoolmealsweek.</p>
+          </div>
         </div>
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-users"/></svg>How to take part</h3>
-          <ul><li>Stay for a school lunch during the week and join in the fun.</li><li>Enjoy the activities.</li><li>Tell your parents how good school meals really are.</li><li>Spread the word on social media.</li></ul>
+        <div class="info-card">
+          <h3><svg aria-hidden="true"><use href="#i-cal"/></svg>Theme days</h3>
+          <div>
+            <div class="time-row"><b>Launch day</b><span>Monday 9 November</span></div>
+            <div class="time-row"><b>Bygone Days: 120 years of school meals</b><span>Tuesday 10 November</span></div>
+            <div class="time-row"><b>The Great Roastathon</b><span>Wednesday 11 November</span></div>
+            <div class="time-row"><b>Earth Day</b><span>Thursday 12 November</span></div>
+            <div class="time-row"><b>VIP Day</b><span>Friday 13 November</span></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel) · fields: field_subtitle, field_title, field_info_cards (info_card: icon, field_title, field_text, buttons) -->
-  <div class="band paragraph paragraph--info_cards">
+  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
+  <div class="band band--plain paragraph paragraph--downloads dl-start" id="res-2026-support">
     <div class="wrap section">
-      <div class="info-grid">
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-globe"/></svg>Share your stories</h3>
-          <p>Tell us what you did for NSMW. Share your plans, ideas and photos with us on social media.</p>
-            <ul>
-              <li>Facebook: @LACA-the school food people</li>
-              <li>X: @LACA_UK</li>
-              <li>Instagram: @theschoolfoodpeople</li>
-              <li>LinkedIn: /laca-the-school-food-people</li>
-            </ul>
-            <p>Hashtags: #theschoolfoodpeople #greatschoolfood #mindfulmeals. For NSMW 2026 we also used #onebigshare and #NSMW26.</p>
-        </div>
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-phone"/></svg>Contact the NSMW team</h3>
-          <p>Questions about NSMW? Email or call the team.</p>
-          <div class="person"><div class="copyline"><span>admin@theschoolfoodpeople.co.uk</span><button class="copy" type="button" data-copy="admin@theschoolfoodpeople.co.uk">Copy</button></div><div class="copyline"><span>0333 005 0226</span></div></div>
-        </div>
-      </div>
+      <div class="section-head"><div><h2 class="rule">NSMW 2026 support material</h2><p class="lede" style="margin:22px 0 0">Posters, logos, social media graphics and editable open belly posters. The campaign logos come in English and Welsh.</p></div></div>
+      <ul class="dl-grid">
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2025/09/NSMW-2026-Launch-Poster-A4P2pp.pdf" aria-label="Download NSMW 2026 Launch Poster A4, English, PDF, 674.88 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Launch Poster A4</span><span class="dl-meta"><span>PDF, 674.88 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Email-Footer.jpg" aria-label="Download NSMW 2026 Email Signature, English, JPG, 190.06 KB"><span class="dl-thumb"><img src="img/nsmw/dl-email-signature.webp" alt="" width="480" height="168" loading="lazy"></span><span class="dl-title">NSMW 2026 Email Signature</span><span class="dl-meta"><span>JPG, 190.06 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Get-Involved-Poster-A4P.pdf" aria-label="Download NSMW 2026 Get Involved Poster A4, English, PDF, 287.31 KB"><span class="dl-thumb"><img src="img/nsmw/dl-get-involved-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Get Involved Poster A4</span><span class="dl-meta"><span>PDF, 287.31 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/letsgetcooking-open-belly.docx" aria-label="Download NSMW 2026 Let&rsquo;s Get Cooking Open Belly A4, English, DOCX, 156.67 KB"><span class="dl-thumb"><img src="img/nsmw/dl-letsgetcooking-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Let&rsquo;s Get Cooking Open Belly A4</span><span class="dl-meta"><span>DOCX, 156.67 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Logo-Campaign.jpg" aria-label="Download NSMW 2026 Campaign Logo, English, JPG, 358.76 KB"><span class="dl-thumb"><img src="img/nsmw/dl-campaign-logo-en.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Campaign Logo</span><span class="dl-meta"><span>JPG, 358.76 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Logo-TSFP_NSMW.jpg" aria-label="Download NSMW 2026 The School Food People Logo, English, JPG, 136.52 KB"><span class="dl-thumb"><img src="img/nsmw/dl-tsfp-logo-en.webp" alt="" width="480" height="393" loading="lazy"></span><span class="dl-title">NSMW 2026 The School Food People Logo</span><span class="dl-meta"><span>JPG, 136.52 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-One-Big-Share-A6P.jpg" aria-label="Download NSMW 2026 One Big Share A6, English, JPG, 107.50 KB"><span class="dl-thumb"><img src="img/nsmw/dl-one-big-share-a6p.webp" alt="" width="340" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 One Big Share A6</span><span class="dl-meta"><span>JPG, 107.50 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW26-open-belly-poster.docx" aria-label="Download NSMW 2026 Open Belly Poster A4, English, DOCX, 156.73 KB"><span class="dl-thumb"><img src="img/nsmw/dl-open-belly-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Open Belly Poster A4</span><span class="dl-meta"><span>DOCX, 156.73 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Selfie-Frame-A2L.pdf" aria-label="Download NSMW 2026 Selfie Frame A2, English, PDF, 1.40 MB"><span class="dl-thumb"><img src="img/nsmw/dl-selfie-frame.webp" alt="" width="480" height="339" loading="lazy"></span><span class="dl-title">NSMW 2026 Selfie Frame A2</span><span class="dl-meta"><span>PDF, 1.40 MB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Social-Media-Generic.jpg" aria-label="Download NSMW 2026 Social Media, English, JPG, 156.74 KB"><span class="dl-thumb"><img src="img/nsmw/dl-social-media-generic.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Social Media</span><span class="dl-meta"><span>JPG, 156.74 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/10/NSMW-2026-Logo-Cymru-NEW.png" aria-label="Download NSMW 2026 Campaign Logo, Welsh, PNG, 1.40 MB"><span class="dl-thumb"><img src="img/nsmw/dl-campaign-logo-cy.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Campaign Logo</span><span class="dl-meta"><span>PNG, 1.40 MB</span><abbr class="chip chip--soft" title="Welsh">CY</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/10/NSMW-2026-Logo-TSFP_NSMW-Cymru.png" aria-label="Download NSMW 2026 The School Food People Logo, Welsh, PNG, 76.01 KB"><span class="dl-thumb"><img src="img/nsmw/dl-tsfp-logo-cy.webp" alt="" width="480" height="393" loading="lazy"></span><span class="dl-title">NSMW 2026 The School Food People Logo</span><span class="dl-meta"><span>PNG, 76.01 KB</span><abbr class="chip chip--soft" title="Welsh">CY</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
     </div>
   </div>
 
-  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button) -->
+  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
+  <div class="band band--plain paragraph paragraph--downloads dl-start" id="res-theme-days">
+    <div class="wrap section">
+      <div class="section-head"><div><h2 class="rule">NSMW 2026 theme days and activities</h2><p class="lede" style="margin:22px 0 0">Activity sheets, posters, stickers and social media posts for each theme day, and a letter to invite your MP.</p></div></div>
+      <div class="dl-head"><h3>Launch Day</h3></div>
+      <ul class="dl-grid">
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-LaunchDay-Competition-Poster.pdf" aria-label="Download Launch Day Competition Poster, English, PDF, 286.85 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-competition-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Launch Day Competition Poster</span><span class="dl-meta"><span>PDF, 286.85 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-LaunchDay-Graphic.jpg" aria-label="Download Launch Day Graphic, English, JPG, 71.74 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-graphic.webp" alt="" width="480" height="95" loading="lazy"></span><span class="dl-title">Launch Day Graphic</span><span class="dl-meta"><span>JPG, 71.74 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/Launch-day-open-belly.docx" aria-label="Download Launch Day Open Belly Poster, English, DOCX, 280.58 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Launch Day Open Belly Poster</span><span class="dl-meta"><span>DOCX, 280.58 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-LaunchDay-Social-Media.jpg" aria-label="Download Launch Day Social Post, English, JPG, 972.65 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-social.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Launch Day Social Post</span><span class="dl-meta"><span>JPG, 972.65 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
+  <div class="band band--plain paragraph paragraph--downloads">
+    <div class="wrap section">
+      <div class="dl-head"><h3>Bygone Days</h3></div>
+      <ul class="dl-grid">
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-BygoneDays-Activity-Sheet.pdf" aria-label="Download Bygone Days Activity Sheet, English, PDF, 413.41 KB"><span class="dl-thumb"><img src="img/nsmw/dl-bygonedays-activity-sheet.webp" alt="" width="480" height="339" loading="lazy"></span><span class="dl-title">Bygone Days Activity Sheet</span><span class="dl-meta"><span>PDF, 413.41 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/Bygone-days-open-belly.docx" aria-label="Download Bygone Days Open Belly, English, DOCX, 153.11 KB"><span class="dl-thumb"><img src="img/nsmw/dl-bygone-days-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Bygone Days Open Belly</span><span class="dl-meta"><span>DOCX, 153.11 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-BygoneDays-Promo-Poster.pdf" aria-label="Download Bygone Days Promo Poster, English, PDF, 346.90 KB"><span class="dl-thumb"><img src="img/nsmw/dl-bygonedays-promo-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Bygone Days Promo Poster</span><span class="dl-meta"><span>PDF, 346.90 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-BygoneDays-Social-Media.jpg" aria-label="Download Bygone Days Social Post, English, JPG, 187.83 KB"><span class="dl-thumb"><img src="img/nsmw/dl-bygonedays-social-media.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Bygone Days Social Post</span><span class="dl-meta"><span>JPG, 187.83 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-BygoneDays-Sticker.png" aria-label="Download Bygone Days Sticker, English, PNG, 198.51 KB"><span class="dl-thumb"><img src="img/nsmw/dl-bygonedays-sticker.webp" alt="" width="473" height="473" loading="lazy"></span><span class="dl-title">Bygone Days Sticker</span><span class="dl-meta"><span>PNG, 198.51 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
+  <div class="band band--plain paragraph paragraph--downloads">
+    <div class="wrap section">
+      <div class="dl-head"><h3>The Great Roastathon</h3></div>
+      <ul class="dl-grid">
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-ActivitySheet.pdf" aria-label="Download Roastathon Activity Sheet, English, PDF, 748.41 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-activity-sheet.webp" alt="" width="480" height="339" loading="lazy"></span><span class="dl-title">Roastathon Activity Sheet</span><span class="dl-meta"><span>PDF, 748.41 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/Roastathon-open-belly.docx" aria-label="Download Roastathon Open Belly Poster, English, DOCX, 137.07 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Roastathon Open Belly Poster</span><span class="dl-meta"><span>DOCX, 137.07 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-Promo-Poster.pdf" aria-label="Download Roastathon Promo Poster, English, PDF, 256.55 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-promo-poster.webp" alt="" width="340" height="480" loading="lazy"></span><span class="dl-title">Roastathon Promo Poster</span><span class="dl-meta"><span>PDF, 256.55 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-Social-Media.jpg" aria-label="Download Roastathon Social Media Post, English, JPG, 167.71 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-social.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Roastathon Social Media Post</span><span class="dl-meta"><span>JPG, 167.71 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-Sticker.jpg" aria-label="Download Roastathon Sticker, English, JPG, 81.11 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-sticker.webp" alt="" width="473" height="473" loading="lazy"></span><span class="dl-title">Roastathon Sticker</span><span class="dl-meta"><span>JPG, 81.11 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
+  <div class="band band--plain paragraph paragraph--downloads">
+    <div class="wrap section">
+      <div class="dl-head"><h3>Earth Day</h3></div>
+      <ul class="dl-grid">
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-EarthDay-Activity-Sheet.pdf" aria-label="Download Earth Day Activity Sheet, English, PDF, 502.80 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earthday-activity-sheet.webp" alt="" width="480" height="339" loading="lazy"></span><span class="dl-title">Earth Day Activity Sheet</span><span class="dl-meta"><span>PDF, 502.80 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/Earth-Day-open-belly.docx" aria-label="Download Earth Day Open Belly, English, DOCX, 210.23 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earth-day-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Earth Day Open Belly</span><span class="dl-meta"><span>DOCX, 210.23 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-EarthDay-Promo-Poster.pdf" aria-label="Download Earth Day Promo Poster, English, PDF, 389.29 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earthday-promo-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Earth Day Promo Poster</span><span class="dl-meta"><span>PDF, 389.29 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-EarthDay-Social-Media.jpg" aria-label="Download Earth Day Social Post, English, JPG, 194.85 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earth-day-social.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Earth Day Social Post</span><span class="dl-meta"><span>JPG, 194.85 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-EarthDay-Sticker.png" aria-label="Download Earth Day Sticker, English, PNG, 227.06 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earth-day-sticker.webp" alt="" width="472" height="472" loading="lazy"></span><span class="dl-title">Earth Day Sticker</span><span class="dl-meta"><span>PNG, 227.06 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
+  <div class="band band--plain paragraph paragraph--downloads">
+    <div class="wrap section">
+      <div class="dl-head"><h3>VIP Day</h3></div>
+      <ul class="dl-grid">
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/VIP-open-belly.docx" aria-label="Download VIP Day Open Belly, English, DOCX, 176.18 KB"><span class="dl-thumb"><img src="img/nsmw/dl-vip-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">VIP Day Open Belly</span><span class="dl-meta"><span>DOCX, 176.18 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-VIPDay-Promo-Poster.pdf" aria-label="Download VIP Day Promo Poster, English, PDF, 208.44 KB"><span class="dl-thumb"><img src="img/nsmw/dl-vipday-promo-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">VIP Day Promo Poster</span><span class="dl-meta"><span>PDF, 208.44 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-VIPDay-Social-Media.jpg" aria-label="Download VIP Day Social Post, English, JPG, 199.52 KB"><span class="dl-thumb"><img src="img/nsmw/dl-vipday-social-media.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">VIP Day Social Post</span><span class="dl-meta"><span>JPG, 199.52 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-VIPDay-Sticker.jpg" aria-label="Download VIP Day Sticker, English, JPG, 87.77 KB"><span class="dl-thumb"><img src="img/nsmw/dl-vipday-sticker.webp" alt="" width="480" height="477" loading="lazy"></span><span class="dl-title">VIP Day Sticker</span><span class="dl-meta"><span>JPG, 87.77 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional; when filled it starts a new section and shows as the section heading), field_title, field_text (optional), field_items (download_item) -->
+  <div class="band band--plain paragraph paragraph--downloads">
+    <div class="wrap section">
+      <div class="dl-head"><h3>MP Invite</h3></div>
+      <ul class="dl-grid">
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW26-MP-Invite.docx" aria-label="Download MP Invite, English, DOCX, 158.72 KB"><span class="dl-thumb"><img src="img/nsmw/dl-mp-invite.webp" alt="" width="340" height="480" loading="lazy"></span><span class="dl-title">MP Invite</span><span class="dl-meta"><span>DOCX, 158.72 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button). The button links to the Competition node. -->
   <div class="wrap section section--cta paragraph paragraph--call_to_action">
     <div class="cta-band">
-      <div><h2>120 years of school meals</h2><p>See the theme days, resources and people from NSMW 2026.</p></div>
-      <div class="btn-row"><a class="btn btn--white" href="#nsmw-2026">See NSMW 2026 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PAGE: NSMW PARENT ZONE (basic page) ================= -->
-<section class="view view--page view--nsmw" data-view="nsmw-zones-parent" hidden>
-  <!-- Basic page /national-school-meals-week/zones/parent-zone. Page header (not a paragraph): title, field_subtitle (eyebrow), body summary -->
-  <div class="band gradient-band" style="margin-top:28px">
-    <div class="wrap hero">
-      <a class="back-link" href="#nsmw-zones"><svg aria-hidden="true"><use href="#i-left"/></svg>Zones</a>
-      <p class="eyebrow">Zones</p>
-      <h1>Parent zone</h1>
-      <div class="prose lede"><p>Thank you for sending your child for a school meal during NSMW 2026. You helped make it a great success.</p></div>
-      <!-- NSMW-MENU:nsmw-zones -->
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week) placed in the page header of every NSMW page; the active trail marks the current item with aria-current. Separate from the Show & Forum edition tabs. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-2026">NSMW 2026</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources">Resources</a><a href="#nsmw-zones" aria-current="page">Zones</a><a href="#nsmw-news">News</a><a href="#nsmw-faq">FAQ</a><a href="#nsmw-120-gallery">NSMW 120 Gallery</a><a href="#nsmw-makeover">Makeover</a><a href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact</a></nav>
-      <!-- /NSMW-MENU -->
+      <div><h2>The Big Dining Room Makeover</h2><p>One school in England or Wales wins &pound;1,200 of design and print to refresh its dining counter. Entries closed on Friday 27 November 2026, and the winner is due to be announced in early December.</p></div>
+      <div class="btn-row"><a class="btn btn--white" href="#nsmw-makeover">Competition details <svg><use href="#i-arrow"/></svg></a></div>
     </div>
   </div>
 
-  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel) · fields: field_subtitle, field_title, field_info_cards (info_card: icon, field_title, field_text, buttons) -->
-  <div class="band band--plain paragraph paragraph--info_cards">
-    <div class="wrap section">
-      <div class="info-grid">
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-cal"/></svg>About the week</h3>
-          <p>National School Meals Week is the one week of the year when we celebrate all that is great about school food. Each year has its own theme and events to get everyone enjoying school food. NSMW 2026 ran from 9 to 13 November and celebrated 120 years of school meals.</p>
-          <a class="edition-link" href="#nsmw-2026">NSMW 2026 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-users"/></svg>How to take part</h3>
-          <ul><li>Send your child for a school lunch during the week. It is a good way to try school meals again if you haven&rsquo;t for a while.</li><li>Ask your child what has been happening at school during the week, and share their stories with us.</li><li>Spread the word on social media.</li></ul>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel) · fields: field_subtitle, field_title, field_info_cards (info_card: icon, field_title, field_text, buttons) -->
-  <div class="band paragraph paragraph--info_cards">
-    <div class="wrap section">
-      <div class="info-grid">
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-globe"/></svg>Share your stories</h3>
-          <p>Tell us what you did for NSMW. Share your plans, ideas and photos with us on social media.</p>
-            <ul>
-              <li>Facebook: @LACA-the school food people</li>
-              <li>X: @LACA_UK</li>
-              <li>Instagram: @theschoolfoodpeople</li>
-              <li>LinkedIn: /laca-the-school-food-people</li>
-            </ul>
-            <p>Hashtags: #theschoolfoodpeople #greatschoolfood #mindfulmeals. For NSMW 2026 we also used #onebigshare and #NSMW26.</p>
-        </div>
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-phone"/></svg>Contact the NSMW team</h3>
-          <p>Questions about NSMW? Email or call the team.</p>
-          <div class="person"><div class="copyline"><span>admin@theschoolfoodpeople.co.uk</span><button class="copy" type="button" data-copy="admin@theschoolfoodpeople.co.uk">Copy</button></div><div class="copyline"><span>0333 005 0226</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button) -->
-  <div class="wrap section section--cta paragraph paragraph--call_to_action">
-    <div class="cta-band">
-      <div><h2>Get involved all year round</h2><p>School meals contain more fresh, local food than ever, and school menus often show logos and accreditations for local and British produce. The resource library has free activities and recipe ideas that can help at mealtimes and introduce your children to new tastes. Many resources are for school caterers, but some are designed for parents.</p></div>
-      <div class="btn-row"><a class="btn btn--white" href="#nsmw-resources">Browse the resources <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PAGE: NSMW CATERERS AND SCHOOLS ZONE (basic page) ================= -->
-<section class="view view--page view--nsmw" data-view="nsmw-zones-caterers" hidden>
-  <!-- Basic page /national-school-meals-week/zones/caterers-and-schools. Page header (not a paragraph): title, field_subtitle (eyebrow), body summary -->
-  <div class="band gradient-band" style="margin-top:28px">
-    <div class="wrap hero">
-      <a class="back-link" href="#nsmw-zones"><svg aria-hidden="true"><use href="#i-left"/></svg>Zones</a>
-      <p class="eyebrow">Zones</p>
-      <h1>Caterers and schools zone</h1>
-      <div class="prose lede"><p>Thank you for running special events in your dining rooms during NSMW 2026. You helped make it a great success.</p></div>
-      <!-- NSMW-MENU:nsmw-zones -->
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week) placed in the page header of every NSMW page; the active trail marks the current item with aria-current. Separate from the Show & Forum edition tabs. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-2026">NSMW 2026</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources">Resources</a><a href="#nsmw-zones" aria-current="page">Zones</a><a href="#nsmw-news">News</a><a href="#nsmw-faq">FAQ</a><a href="#nsmw-120-gallery">NSMW 120 Gallery</a><a href="#nsmw-makeover">Makeover</a><a href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact</a></nav>
-      <!-- /NSMW-MENU -->
-    </div>
-  </div>
-
-  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel) · fields: field_subtitle, field_title, field_info_cards (info_card: icon, field_title, field_text, buttons) -->
-  <div class="band band--plain paragraph paragraph--info_cards">
-    <div class="wrap section">
-      <div class="info-grid">
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-cal"/></svg>About the week</h3>
-          <p>National School Meals Week is the one week of the year when we celebrate all that is great about school food. Each year has its own theme and events to get everyone enjoying school food. NSMW 2026 ran from 9 to 13 November and celebrated 120 years of school meals.</p>
-          <a class="edition-link" href="#nsmw-2026">NSMW 2026 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-users"/></svg>How to take part</h3>
-          <ul><li>Run special events during the week: use our theme days or create your own.</li><li>Download the <a href="#nsmw-resources">free resources</a> and edit them to suit your events.</li><li>Share photos and stories of your service on social media.</li><li>Send us stories for the website.</li><li>Invite your local MP, VIPs and other guests for a special meal to show how good school meals are.</li><li>Spread the word on social media.</li></ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel) · fields: field_subtitle, field_title, field_info_cards (info_card: icon, field_title, field_text, buttons) -->
-  <div class="band paragraph paragraph--info_cards">
-    <div class="wrap section">
-      <div class="info-grid">
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-globe"/></svg>Share your stories</h3>
-          <p>Tell us what you did for NSMW. Share your plans, ideas and photos with us on social media.</p>
-            <ul>
-              <li>Facebook: @LACA-the school food people</li>
-              <li>X: @LACA_UK</li>
-              <li>Instagram: @theschoolfoodpeople</li>
-              <li>LinkedIn: /laca-the-school-food-people</li>
-            </ul>
-            <p>Hashtags: #theschoolfoodpeople #greatschoolfood #mindfulmeals. For NSMW 2026 we also used #onebigshare and #NSMW26.</p>
-        </div>
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-phone"/></svg>Contact the NSMW team</h3>
-          <p>Questions about NSMW? Email or call the team.</p>
-          <div class="person"><div class="copyline"><span>admin@theschoolfoodpeople.co.uk</span><button class="copy" type="button" data-copy="admin@theschoolfoodpeople.co.uk">Copy</button></div><div class="copyline"><span>0333 005 0226</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Paragraph: info_cards (NEW type (proposed), as on Venue & travel) · fields: field_subtitle, field_title, field_info_cards (info_card: icon, field_title, field_text, buttons) -->
-  <div class="band band--plain paragraph paragraph--info_cards">
-    <div class="wrap section">
-      <div class="section-head"><div><p class="eyebrow">All year</p><h2 class="rule">Promote school food all year round</h2></div></div>
-      <div class="info-grid">
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-bulb"/></svg>Theme days made easy</h3>
-          <p>Theme days don&rsquo;t need extra time or expense. Tweak existing menus, rename dishes and add free activities to make your event fun and simple to run. Dressing up yourselves and the servery always adds to the day.</p>
-        </div>
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-cal"/></svg>A themed calendar</h3>
-          <p>The School Food People&rsquo;s themed calendar has 12 themes you can add to your plans or use for a longer campaign.</p>
-          <a class="edition-link" href="#res-themed">Themed resources <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-globe"/></svg>Use social media</h3>
-          <p>Most people use social media every day. Use pictures of your food and events to catch attention, use the hashtags and tag The School Food People on every post. Encourage parents and staff to share too, and we can share and help promote your events.</p>
-        </div>
-        <div class="info-card paragraph paragraph--info_card">
-          <h3><svg aria-hidden="true"><use href="#i-school"/></svg>Activities for wet lunchtimes</h3>
-          <p>NSMW is always in November, when schools often need activities for wet lunchtimes. The resource library has activities and information leaflets to download and complete in lessons or at lunchtime.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button) -->
-  <div class="wrap section section--cta paragraph paragraph--call_to_action">
-    <div class="cta-band">
-      <div><h2>Free resources</h2><p>Posters, activity sheets, letters, menus and recipe ideas, most of them free to edit.</p></div>
-      <div class="btn-row"><a class="btn btn--white" href="#nsmw-resources">Browse the resources <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PAGE: NSMW NEWS (news view filtered by the NSMW tag) ================= -->
-<section class="view view--page view--nsmw" data-view="nsmw-news" hidden>
-  <!-- Basic page /national-school-meals-week/news (or a views page at that path). Page header (not a paragraph): title, field_subtitle (eyebrow), body summary -->
-  <div class="band gradient-band" style="margin-top:28px">
-    <div class="wrap hero">
-      <a class="back-link" href="#nsmw"><svg aria-hidden="true"><use href="#i-left"/></svg>National School Meals Week</a>
-      <p class="eyebrow">National School Meals Week</p>
-      <h1>News</h1>
-      <div class="prose lede"><p>Stories from schools, caterers and suppliers during National School Meals Week.</p></div>
-      <!-- NSMW-MENU:nsmw-news -->
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week) placed in the page header of every NSMW page; the active trail marks the current item with aria-current. Separate from the Show & Forum edition tabs. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-2026">NSMW 2026</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources">Resources</a><a href="#nsmw-zones">Zones</a><a href="#nsmw-news" aria-current="page">News</a><a href="#nsmw-faq">FAQ</a><a href="#nsmw-120-gallery">NSMW 120 Gallery</a><a href="#nsmw-makeover">Makeover</a><a href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact</a></nav>
-      <!-- /NSMW-MENU -->
-    </div>
-  </div>
-
-  <!-- Views reference: the main site's existing news view (news content type), filtered by the NSMW taxonomy tag, newest first, with a pager.
-       Teasers reuse the album card (image, title, date). For now each item links to its article on the old NSMW site, until the articles are moved into news nodes. -->
-  <div class="band band--plain paragraph paragraph--views_reference">
-    <div class="wrap section">
-      <div class="albums">
-        <div class="edition paragraph paragraph--news_teaser">
-          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/throwback-menus-tasting-120-years-of-history/">
-            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-throwback.webp" alt="" loading="lazy" width="600" height="398"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
-            <h3>Throwback Menus: Tasting 120 Years of History</h3>
-            <p><time datetime="2026-11-11">11 November 2026</time></p>
-          </a>
-        </div>
-        <div class="edition paragraph paragraph--news_teaser">
-          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/cardiff-schools-celebrate-universal-free-school-meals-rollout/">
-            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-cardiff.webp" alt="" loading="lazy" width="600" height="400"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
-            <h3>Cardiff Schools Celebrate Universal Free School Meals Rollout</h3>
-            <p><time datetime="2026-11-11">11 November 2026</time></p>
-          </a>
-        </div>
-        <div class="edition paragraph paragraph--news_teaser">
-          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/the-great-roastathon-takes-centre-stage/">
-            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-roastathon.webp" alt="" loading="lazy" width="600" height="398"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
-            <h3>The Great Roastathon Takes Centre Stage</h3>
-            <p><time datetime="2026-11-11">11 November 2026</time></p>
-          </a>
-        </div>
-        <div class="edition paragraph paragraph--news_teaser">
-          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/schoolgrid-celebrates-120-years-of-school-food-tech/">
-            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-schoolgrid.webp" alt="" loading="lazy" width="600" height="398"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
-            <h3>SchoolGrid Celebrates 120 Years of School Food Tech</h3>
-            <p><time datetime="2026-11-11">11 November 2026</time></p>
-          </a>
-        </div>
-        <div class="edition paragraph paragraph--news_teaser">
-          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/tilda-foodservice-launches-national-nsmw-rice-challenge/">
-            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-tilda.webp" alt="" loading="lazy" width="600" height="398"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
-            <h3>Tilda Foodservice Launches National NSMW Rice Challenge</h3>
-            <p><time datetime="2026-11-11">11 November 2026</time></p>
-          </a>
-        </div>
-        <div class="edition paragraph paragraph--news_teaser">
-          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/pokesdown-primary-serves-up-minister-approved-vegan-chilli/">
-            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-pokesdown.webp" alt="" loading="lazy" width="600" height="398"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
-            <h3>Pokesdown Primary Serves Up Minister-Approved Vegan Chilli</h3>
-            <p><time datetime="2026-11-11">11 November 2026</time></p>
-          </a>
-        </div>
-        <div class="edition paragraph paragraph--news_teaser">
-          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/bgl-rieber-celebrates-the-people-behind-the-plate/">
-            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-bgl-rieber.webp" alt="" loading="lazy" width="600" height="353"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
-            <h3>BGL Rieber Celebrates the People Behind the Plate</h3>
-            <p><time datetime="2026-11-11">11 November 2026</time></p>
-          </a>
-        </div>
-        <div class="edition paragraph paragraph--news_teaser">
-          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/yorkshire-leads-the-way-with-nostalgia-and-innovation/">
-            <span class="ph-frame"><span class="ph"><img src="img/nsmw/news-yorkshire.webp" alt="" loading="lazy" width="600" height="398"></span><span class="corner"><span><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
-            <h3>Yorkshire Leads the Way with Nostalgia and Innovation</h3>
-            <p><time datetime="2026-11-11">11 November 2026</time></p>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PAGE: NSMW FAQ (basic page) ================= -->
-<section class="view view--page view--nsmw" data-view="nsmw-faq" hidden>
-  <!-- Basic page /national-school-meals-week/faq. Page header (not a paragraph): title, field_subtitle (eyebrow), body summary -->
-  <div class="band gradient-band" style="margin-top:28px">
-    <div class="wrap hero">
-      <a class="back-link" href="#nsmw"><svg aria-hidden="true"><use href="#i-left"/></svg>National School Meals Week</a>
-      <p class="eyebrow">National School Meals Week</p>
-      <h1>Frequently asked questions</h1>
-      <div class="prose lede"><p>Answers about the week, the resources and how to take part.</p></div>
-      <!-- NSMW-MENU:nsmw-faq -->
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week) placed in the page header of every NSMW page; the active trail marks the current item with aria-current. Separate from the Show & Forum edition tabs. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-2026">NSMW 2026</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources">Resources</a><a href="#nsmw-zones">Zones</a><a href="#nsmw-news">News</a><a href="#nsmw-faq" aria-current="page">FAQ</a><a href="#nsmw-120-gallery">NSMW 120 Gallery</a><a href="#nsmw-makeover">Makeover</a><a href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact</a></nav>
-      <!-- /NSMW-MENU -->
-    </div>
-  </div>
-
-  <!-- Paragraph: faq (existing type) · fields: field_title, field_faq_item (faq_item). All questions from the old NSMW FAQ page. -->
-  <div class="band band--plain paragraph paragraph--faq">
-    <div class="wrap section">
-      <div class="faq">
-        <details class="paragraph paragraph--faq_item"><summary>What is National School Meals Week?<span class="pm" aria-hidden="true"></span></summary><div class="ans">A campaign to raise awareness of the great school food that professional caterers serve every day in schools across England and Wales.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>Who can get involved?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Anyone with an interest in school food: schools, academies, suppliers to the industry, parents and children. Follow us on social media to see what is happening.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>When is National School Meals Week?<span class="pm" aria-hidden="true"></span></summary><div class="ans">NSMW is held every November. NSMW 2026 ran from Monday 9 to Friday 13 November 2026. <a href="#nsmw-2026">See NSMW 2026</a>.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>How can I get involved?<span class="pm" aria-hidden="true"></span></summary><div class="ans">The <a href="#nsmw-get-involved">Get involved</a> page has easy steps to get your campaign under way.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>What materials can you give me?<span class="pm" aria-hidden="true"></span></summary><div class="ans">The <a href="#nsmw-resources">resource library</a> has everything you need, and new resources are added regularly.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>I live outside the UK. Can I join?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We would love to link up with other countries to make NSMW a global partnership. Please get in touch.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>When should I start planning my NSMW event?<span class="pm" aria-hidden="true"></span></summary><div class="ans">As early as you can. Advertising your events is the first step to making them a success: plan your menus and tell everyone the dates. The <a href="#nsmw-resources">resource library</a> also has themes and events you can run all year, so you can plan your marketing calendar.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>I can&rsquo;t print the resources. Can you help?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We can print material for you for a small admin, print and postage charge. Call 0333 005 0226 for details.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>I have a large number of schools. Can someone help me coordinate my event?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We can help you plan, print in bulk and send everything directly to your schools. Call the NSMW team on 0333 005 0226 or email admin@theschoolfoodpeople.co.uk with details of what you need, and we will come back with prices and a plan.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>Do I need to become a member of The School Food People?<span class="pm" aria-hidden="true"></span></summary><div class="ans">No. Membership gives you many benefits and access to more resources. See <a href="https://www.theschoolfoodpeople.co.uk/">theschoolfoodpeople.co.uk</a> for membership packages.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>Can you help me with publicity?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Contacting your local press and radio is a good way to promote your event. We also have PR specialists who can help if you need them.</div></details>
-        <details class="paragraph paragraph--faq_item"><summary>We are a company that would like to get involved. Can we?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Of course. Call 0333 005 0226 and we will explain the packages available and how you can be part of the most important event in the school meals calendar.</div></details>
-      </div>
-    </div>
-  </div>
-
-  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button) -->
-  <div class="wrap section section--cta paragraph paragraph--call_to_action">
-    <div class="cta-band">
-      <div><h2>Didn&rsquo;t find your answer?</h2><p>Email admin@theschoolfoodpeople.co.uk or call 0333 005 0226.</p></div>
-      <div class="btn-row"><a class="btn btn--white" href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact us <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PAGE: NSMW 120 GALLERY (basic page) ================= -->
-<section class="view view--page view--nsmw" data-view="nsmw-120-gallery" hidden>
-  <!-- Basic page /national-school-meals-week/nsmw-120-gallery. Page header (not a paragraph): title, field_subtitle (eyebrow), body summary -->
-  <div class="band gradient-band" style="margin-top:28px">
-    <div class="wrap hero">
-      <a class="back-link" href="#nsmw"><svg aria-hidden="true"><use href="#i-left"/></svg>National School Meals Week</a>
-      <p class="eyebrow">NSMW 120 Gallery</p>
-      <h1>120 years, 120 people</h1>
-      <div class="prose lede"><p>To mark 120 years of school meals, people across the sector nominated colleagues who make a difference to school food every day. By the time nominations closed on Friday 13 November 2026, 154 people had been celebrated.</p></div>
-      <!-- NSMW-MENU:nsmw-120-gallery -->
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week) placed in the page header of every NSMW page; the active trail marks the current item with aria-current. Separate from the Show & Forum edition tabs. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-2026">NSMW 2026</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources">Resources</a><a href="#nsmw-zones">Zones</a><a href="#nsmw-news">News</a><a href="#nsmw-faq">FAQ</a><a href="#nsmw-120-gallery" aria-current="page">NSMW 120 Gallery</a><a href="#nsmw-makeover">Makeover</a><a href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact</a></nav>
-      <!-- /NSMW-MENU -->
-    </div>
-  </div>
-
-  <!-- Paragraph: image_gallery (NEW type (proposed)) · fields: field_subtitle, field_title, field_text, field_paragraph_button, field_images (media, multiple; alt text and caption come from each media item).
-       The prototype shows the first 40 of the 154 people in the old gallery's order. In Drupal field_images holds all of them. -->
-  <div class="band band--plain paragraph paragraph--image_gallery">
+  <!-- Paragraph: image_gallery (NEW type (proposed)) · fields: field_subtitle, field_title, field_text, field_paragraph_button (empty here), field_images (media, multiple; each image's alt text and caption come from the media item).
+       Replaces the old NSMW 120 Gallery page. The prototype shows the first 40 of the 154 people in the old gallery's order; in Drupal field_images holds all of them.
+       Thumbnails open a photo viewer (native dialog) with previous and next buttons, arrow keys and Esc. The id is a fragment target: #nsmw-120-gallery lands here. -->
+  <div class="band paragraph paragraph--image_gallery" id="nsmw-120-gallery">
     <div class="wrap section">
       <div class="section-head">
         <div>
-          <h2 class="rule">The people behind school food</h2>
-          <p class="lede" style="margin:22px 0 0">Frontline colleagues, managers, suppliers and pioneers. Select a photo to see it larger.</p>
+          <p class="eyebrow">NSMW 120 Gallery</p>
+          <h2 class="rule">120 years, 120 people</h2>
+          <p class="lede" style="margin:22px 0 0">To mark 120 years of school meals, people across the sector nominated colleagues who make a difference to school food every day. By the time nominations closed on Friday 13 November 2026, 154 people had been celebrated: frontline colleagues, managers, suppliers and pioneers. Select a photo to see it larger.</p>
         </div>
       </div>
       <ul class="gallery-grid">
@@ -3257,8 +2927,9 @@ our range frameworks provide a fully compliant way to source all of your caterin
   </div>
 </section>
 
-<!-- ================= PAGE: NSMW BIG DINING ROOM MAKEOVER (Competition node) ================= -->
-<section class="view view--page view--nsmw view--competition" data-view="nsmw-makeover" hidden>
+
+<!-- ================= PAGE: NSMW BIG DINING ROOM MAKEOVER (Competition node; a child of NSMW 2026, not a tab) ================= -->
+<section class="view view--page view--competition" data-view="nsmw-makeover" hidden>
   <!-- Competition node (existing type), path /competitions/big-dining-room-makeover. The type has fixed fields and no paragraphs field, so this page mirrors the live
        School Chef of the Year page (/SCOTY): hero (field_subtitle, title, body, field_buttons, field_image), the three-stage date strip, field_extra_description,
        field_attachment (empty here: the terms are in the extra description) and the related_content view. -->
@@ -3278,10 +2949,6 @@ our range frameworks provide a fully compliant way to source all of your caterin
         </div>
         <img class="hero-img hero-img--short" src="img/nsmw/makeover-after.webp" alt="Illustration of a colourful school dining counter from the NSMW campaign leaflet" width="1000" height="501">
       </div>
-      <!-- NSMW-MENU:nsmw-makeover -->
-      <!-- Block: NSMW section menu. A Drupal menu block (menu: National School Meals Week) placed in the page header of every NSMW page; the active trail marks the current item with aria-current. Separate from the Show & Forum edition tabs. -->
-      <nav class="subnav subnav--section" aria-label="National School Meals Week"><a href="#nsmw">Overview</a><a href="#nsmw-2026">NSMW 2026</a><a href="#nsmw-get-involved">Get involved</a><a href="#nsmw-resources">Resources</a><a href="#nsmw-zones">Zones</a><a href="#nsmw-news">News</a><a href="#nsmw-faq">FAQ</a><a href="#nsmw-120-gallery">NSMW 120 Gallery</a><a href="#nsmw-makeover" aria-current="page">Makeover</a><a href="https://www.theschoolfoodpeople.co.uk/contact-us">Contact</a></nav>
-      <!-- /NSMW-MENU -->
     </div>
   </div>
 
@@ -3347,10 +3014,10 @@ our range frameworks provide a fully compliant way to source all of your caterin
     </div>
   </div>
 
-  <!-- related_content view (existing, as on /SCOTY): field_related_content_title, then teasers of related news (NSMW tag) -->
+  <!-- related_content view (existing, as on /SCOTY): field_related_content_title, then teasers of related news (NSMW tag). The button goes to the news on the NSMW Overview. -->
   <div class="band band--plain">
     <div class="wrap section">
-      <div class="section-head"><div><p class="eyebrow">Related content</p><h2 class="rule">National School Meals Week news</h2></div><a class="btn btn--outline" href="#nsmw-news">All NSMW news <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <div class="section-head"><div><p class="eyebrow">Related content</p><h2 class="rule">National School Meals Week news</h2></div><a class="btn btn--outline" href="#news">All NSMW news <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       <div class="albums">
         <div class="edition paragraph paragraph--news_teaser">
           <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/throwback-menus-tasting-120-years-of-history/">
@@ -3377,7 +3044,6 @@ our range frameworks provide a fully compliant way to source all of your caterin
     </div>
   </div>
 </section>
-<!-- NSMW-PAGES:END -->
 
 </main>
 
@@ -3556,9 +3222,9 @@ our range frameworks provide a fully compliant way to source all of your caterin
 <script>
 (function () {
   var VIEWS = Array.prototype.map.call(document.querySelectorAll(".view"), function (v) { return v.dataset.view; });
-  var ALIASES = { gallery: "2026-gallery", visit: "venue" };
+  var ALIASES = { gallery: "2026-gallery", visit: "venue", "nsmw-zones": "nsmw-get-involved", "nsmw-zones-student": "pupils", "nsmw-zones-parent": "parents", "nsmw-zones-caterers": "caterers", "nsmw-faq": "faq", "nsmw-news": "news" };
   var DEFAULT_VIEW = "show";
-  var ANCHOR_OWNER = { contacts: "show", book: "exhibit", "res-2026-support": "nsmw-resources", "res-theme-days": "nsmw-resources", "res-supplier": "nsmw-resources", "res-themed": "nsmw-resources", "res-past-theme-days": "nsmw-resources", "res-general": "nsmw-resources", "res-recipe-book": "nsmw-resources" };
+  var ANCHOR_OWNER = { contacts: "show", book: "exhibit", faq: "nsmw", news: "nsmw", caterers: "nsmw-get-involved", parents: "nsmw-get-involved", pupils: "nsmw-get-involved", suppliers: "nsmw-get-involved", "res-supplier": "nsmw-resources", "res-themed": "nsmw-resources", "res-past-theme-days": "nsmw-resources", "res-general": "nsmw-resources", "res-recipe-book": "nsmw-resources", "res-2026-support": "nsmw-2026", "res-theme-days": "nsmw-2026", "nsmw-120-gallery": "nsmw-2026" };
   var COPY_RESET_MS = 1600;
 
   var burger = document.getElementById("burger");
