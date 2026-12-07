@@ -541,6 +541,18 @@ button.person-card:hover { border-color: var(--role-border-accent); box-shadow: 
 .search-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 15px; color: var(--role-text-primary); }
 .dir-count { margin: 0; font-size: 14px; color: var(--role-text-tertiary); }
 .dir-empty { margin: 16px 0; text-align: center; color: var(--role-text-tertiary); }
+.dir-tools--resources { margin: 32px 0 0; }
+.dir-filters { flex: 0 1 620px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.dir-filters .search-field { flex: 1 1 260px; }
+.seg { display: inline-flex; padding: 4px; gap: 4px; background: #fff; border: 1px solid var(--role-border-accent-subtle); border-radius: 999px; }
+.seg button { min-width: 52px; min-height: 42px; padding: 0 16px; border: 1px solid transparent; border-radius: 999px; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--role-text-brand-dark); cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.seg button abbr { text-decoration: none; }
+.seg button:hover { background: var(--role-bg-brand-subtle); }
+.seg button[aria-pressed="true"] { background: var(--role-bg-brand-subtle); border-color: var(--role-border-accent); color: var(--role-text-brand); }
+.dir-tools--resources + .dir-empty { margin: 32px 0 0; text-align: left; }
+.dir-clear { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--role-text-brand-dark); text-decoration: underline; cursor: pointer; }
+/* anything the search hides stays hidden, whatever display its own rule sets */
+[data-search-scope] [hidden] { display: none !important; }
 .ex-cards { display: grid; gap: 24px 32px; }
 .ex-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (min-width: 600px) { .ex-cards { gap: 24px 32px; } }
@@ -1175,7 +1187,7 @@ button.session-speaker:hover { border-color: var(--role-border-accent); }
 <!-- ================= VIEW: 2027 EXHIBITORS ================= -->
 <section class="view" data-view="exhibitors" data-edition="2027" hidden>
   <!-- Paragraph: board_committee (existing type, used as a views reference with an exposed search filter) · fields: field_subtitle (new), field_title, field_text, field_board_committee (view exhibitors: exhibitor nodes with title, field_logo, field_stand, body, field_website, field_category). Rows are views-row. Cards reuse the buying_group view card; details open in the same dialog as speaker biographies. -->
-  <div class="band bg-white paragraph paragraph--board_committee">
+  <div class="band bg-white paragraph paragraph--board_committee" data-search-scope>
     <div class="wrap section section--lead">
       <div class="section-head"><div><p class="eyebrow">Exhibitors</p><h2 class="rule">Find an exhibitor</h2><p class="lede" style="margin:22px 0 0">Search by company, product or stand number.</p></div></div>
       <div class="dir-tools">
@@ -1638,7 +1650,7 @@ our range frameworks provide a fully compliant way to source all of your caterin
 <!-- ================= VIEW: 2026 EXHIBITORS ================= -->
 <section class="view" data-view="2026-exhibitors" data-edition="2026" hidden>
   <!-- Paragraph: board_committee (existing type, used as a views reference with an exposed search filter) · fields: field_subtitle (new), field_title, field_text, field_board_committee (view exhibitors: exhibitor nodes with title, field_logo, field_stand, body, field_website, field_category). Rows are views-row. Cards reuse the buying_group view card; details open in the same dialog as speaker biographies. -->
-  <div class="band bg-white paragraph paragraph--board_committee">
+  <div class="band bg-white paragraph paragraph--board_committee" data-search-scope>
     <div class="wrap section section--lead">
       <div class="section-head"><div><p class="eyebrow">Exhibitors</p><h2 class="rule">Find an exhibitor</h2><p class="lede" style="margin:22px 0 0">Search by company, product or stand number.</p></div></div>
       <div class="dir-tools">
@@ -2418,7 +2430,7 @@ our range frameworks provide a fully compliant way to source all of your caterin
 
 <!-- ================= PAGE: NSMW RESOURCES TAB (basic page, year-round resource library) ================= -->
 <!-- Basic page /national-school-meals-week/resources (replaces the old site's Resources page and its category pages). The yearly materials live on the Event node. -->
-<section class="view view--nsmw-section" data-view="nsmw-resources" hidden>
+<section class="view view--nsmw-section" data-view="nsmw-resources" data-search-scope hidden>
   <!-- Paragraph: membership_hero (existing type, as on membership_page via field_membership_page_hero) · fields: field_subtitle, field_title, field_text, field_buttons (empty here), field_image.
        Identical on Overview, Get involved and Resources (placement on the page nodes: see DRUPAL-MAPPING.md 2c). No background field: it sits on white, never the pink gradient.
        Page-list: a view block of the three NSMW pages (like membership_page_hero_list, which lists membership_page nodes); the current page's row gets the class active
@@ -2449,6 +2461,16 @@ our range frameworks provide a fully compliant way to source all of your caterin
     <div class="wrap section" style="padding-bottom:40px">
       <div class="section-head"><div><h2 class="rule">Resources</h2><p class="lede" style="margin:22px 0 0">Free materials for theme days and other events. Many are not tied to a date, so you can use them all year, and many come in English and Welsh.</p><p class="lede" style="margin:12px 0 0">Looking for NSMW 2026? Its posters, logos and theme day files are on the <a href="#nsmw-2026">NSMW 2026 page</a>.</p></div></div>
       <nav aria-label="Resource categories"><ul class="jump-links"><li><a href="#res-supplier">Supplier support to serve hot school lunches</a></li><li><a href="#res-themed">Themed resources</a></li><li><a href="#res-past-theme-days">Past NSMW theme days</a></li><li><a href="#res-general">General themed resources</a></li><li><a href="#res-recipe-book">Let&rsquo;s Get Cooking recipe book</a></li></ul></nav>
+      <!-- Resource search: the same search field as the exhibitor directories, filtering the download_item cards on this page as you type (title, file type, language, group and section heading). In Drupal: a small JS filter over the rendered download_item paragraphs (see DRUPAL-MAPPING.md T16). -->
+      <div class="dir-tools dir-tools--resources" data-search-items=".paragraph--download_item" data-search-match="words" data-search-noun="resource" data-search-nouns="resources" data-search-groups="downloads">
+        <div class="dir-filters">
+          <label class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="res-search" placeholder="Search resources" aria-label="Search resources" autocomplete="off"></label>
+          <!-- Language filter: download_item.field_language (en, cy). Toggle buttons, one pressed at a time; combines with the search. -->
+          <div class="seg" role="group" aria-label="Language" data-search-filter="lang"><button type="button" aria-pressed="true" data-value="">All</button><button type="button" aria-pressed="false" data-value="en"><abbr title="English">EN</abbr></button><button type="button" aria-pressed="false" data-value="cy"><abbr title="Welsh">CY</abbr></button></div>
+        </div>
+        <p class="dir-count" id="res-count" aria-live="polite">160 resources</p>
+      </div>
+      <p class="dir-empty" id="res-empty" hidden>No resources match your search. <button type="button" class="dir-clear" data-search-clear>Clear search</button></p>
     </div>
   </div>
 
@@ -3401,23 +3423,130 @@ our range frameworks provide a fully compliant way to source all of your caterin
     if (e.target.closest("[data-close]") || e.target === bioDialog) bioDialog.close();
   });
 
-  // exhibitor search: one per directory (each edition has its own)
+  // directory search: one per .dir-tools (each exhibitor edition, NSMW resources).
+  // Start from the .dir-tools and go up to its own [data-search-scope], because a class such as
+  // .paragraph--board_committee matches several blocks. Options come from data attributes on .dir-tools;
+  // the defaults are the exhibitor behaviour ("144 exhibitors", "12 of 144 exhibitors", phrase match).
+  function normalise(text) { return text.replace(/\s+/g, " ").trim().toLowerCase(); }
+
+  // resources: the search text of a download card is its title, file type, language (code and name)
+  // and the headings it sits under (group h3 and section h2). Not the aria-label: "download" and file
+  // sizes would match everything.
+  function downloadSections(scope) {
+    var sections = [];
+    scope.querySelectorAll(".band.paragraph--downloads, .band.dl-start").forEach(function (band) {
+      if (band.classList.contains("dl-start") || !sections.length) sections.push({ start: band, bands: [] });
+      sections[sections.length - 1].bands.push(band);
+    });
+    return sections;
+  }
+  function indexDownloads(scope) {
+    downloadSections(scope).forEach(function (section) {
+      var sectionHead = section.start.querySelector(".section-head h2");
+      section.bands.forEach(function (band) {
+        var groupHead = band.querySelector(".dl-head h3");
+        band.querySelectorAll(".paragraph--download_item").forEach(function (item) {
+          var title = item.querySelector(".dl-title");
+          var thumb = item.querySelector(".dl-thumb");
+          var lang = item.querySelector("abbr");
+          if (lang) item.dataset.lang = lang.textContent.trim().toLowerCase();
+          item.dataset.search = normalise([
+            title ? title.textContent : "",
+            thumb ? thumb.dataset.type || "" : "",
+            lang ? lang.textContent + " " + (lang.title || "") : "",
+            groupHead ? groupHead.textContent : "",
+            sectionHead ? sectionHead.textContent : ""
+          ].join(" "));
+        });
+      });
+    });
+  }
+  // resources: hide a group (heading and grid) with no visible card, a section heading whose groups
+  // are all hidden, and the jump link to a hidden section. Sections without cards hide while searching.
+  function groupDownloads(scope, active) {
+    downloadSections(scope).forEach(function (section) {
+      var visibleBands = section.bands.filter(function (band) {
+        return !!band.querySelector(".paragraph--download_item:not([hidden])");
+      });
+      var showSection = !active || visibleBands.length > 0;
+      section.bands.forEach(function (band) {
+        var showGroup = !active || visibleBands.indexOf(band) !== -1;
+        band.querySelectorAll(".dl-head, .dl-grid").forEach(function (el) { el.hidden = !showGroup; });
+        band.hidden = band === section.start ? !showSection : !showGroup;
+      });
+      var link = section.start.id && scope.querySelector('.jump-links a[href="#' + section.start.id + '"]');
+      if (link) link.closest("li").hidden = !showSection;
+    });
+  }
+  var SEARCH_GROUPS = { downloads: { index: indexDownloads, update: groupDownloads } };
+
   document.querySelectorAll(".dir-tools").forEach(function (tools) {
-    var dir = tools.closest(".paragraph--board_committee");
-    var input = dir.querySelector("input[type=search]");
-    var items = Array.prototype.slice.call(dir.querySelectorAll(".ex-cards [data-search]"));
-    var count = dir.querySelector(".dir-count");
-    var empty = dir.querySelector(".dir-empty");
-    input.addEventListener("input", function () {
-      var q = input.value.trim().toLowerCase();
+    var scope = tools.closest("[data-search-scope]");
+    if (!scope) return;
+    var opts = tools.dataset;
+    var groups = SEARCH_GROUPS[opts.searchGroups] || null;
+    if (groups) groups.index(scope);
+    var input = tools.querySelector("input[type=search]");
+    var items = Array.prototype.slice.call(scope.querySelectorAll(opts.searchItems || ".ex-cards [data-search]"));
+    var count = tools.querySelector(".dir-count");
+    var empty = scope.querySelector(".dir-empty");
+    var noun = opts.searchNoun || "exhibitor";
+    var nouns = opts.searchNouns || "exhibitors";
+    var byWords = opts.searchMatch === "words";
+    // optional toggle-button filters ([data-search-filter="lang"] matches item.dataset.lang); empty value = all
+    var filterGroups = Array.prototype.slice.call(tools.querySelectorAll("[data-search-filter]"));
+    function filterValue(group) {
+      var on = group.querySelector('[aria-pressed="true"]');
+      return on ? on.dataset.value : "";
+    }
+    function press(group, button) {
+      group.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === button)); });
+    }
+    function matches(text, q) {
+      if (!byWords) return text.indexOf(q) !== -1;
+      return q.split(" ").every(function (word) { return text.indexOf(word) !== -1; });
+    }
+    function countText(shown) {
+      if (!byWords) return shown === items.length ? shown + " " + nouns : shown + " of " + items.length + " " + nouns;
+      return shown + " " + (shown === 1 ? noun : nouns);
+    }
+    function filter() {
+      var q = normalise(input.value);
+      var picked = filterGroups.map(function (group) { return { key: group.dataset.searchFilter, value: filterValue(group) }; })
+        .filter(function (f) { return f.value; });
       var shown = 0;
       items.forEach(function (item) {
-        var match = !q || item.dataset.search.indexOf(q) !== -1;
+        var match = (!q || matches(item.dataset.search || "", q)) &&
+          picked.every(function (f) { return item.dataset[f.key] === f.value; });
         item.hidden = !match;
         if (match) shown++;
       });
-      count.textContent = shown === items.length ? shown + " exhibitors" : shown + " of " + items.length + " exhibitors";
-      empty.hidden = shown !== 0;
+      if (groups) groups.update(scope, !!q || picked.length > 0);
+      count.textContent = countText(shown);
+      if (empty) empty.hidden = shown !== 0;
+    }
+    function clearText() {
+      input.value = "";
+      filter();
+      input.focus();
+    }
+    function clearAll() {
+      filterGroups.forEach(function (group) { press(group, group.querySelector("button")); });
+      clearText();
+    }
+    filterGroups.forEach(function (group) {
+      group.querySelectorAll("button").forEach(function (button) {
+        button.addEventListener("click", function () { press(group, button); filter(); });
+      });
+    });
+    input.addEventListener("input", filter);
+    input.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !input.value) return;
+      e.preventDefault();
+      clearText();
+    });
+    scope.querySelectorAll("[data-search-clear]").forEach(function (button) {
+      button.addEventListener("click", clearAll);
     });
   });
 
