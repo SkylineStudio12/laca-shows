@@ -287,8 +287,8 @@ h3 { font-size: var(--h5); line-height: 1.3; }
 .quote figcaption { margin-top: auto; font-size: 14px; color: var(--role-text-tertiary); }
 .quote figcaption b { display: block; color: var(--role-text-brand-dark); font-family: var(--font-heading); font-weight: 800; font-size: 16px; }
 .carousel-ctrl { display: flex; gap: 10px; }
-.carousel-ctrl button { width: 46px; height: 46px; border-radius: 999px; border: 1px solid var(--role-border-accent); background: #fff; color: var(--role-text-accent); cursor: pointer; display: grid; place-items: center; }
-.carousel-ctrl svg { width: 16px; height: 16px; }
+.carousel-ctrl button, .lb-nav button { width: 46px; height: 46px; border-radius: 999px; border: 1px solid var(--role-border-accent); background: #fff; color: var(--role-text-accent); cursor: pointer; display: grid; place-items: center; }
+.carousel-ctrl svg, .lb-nav svg { width: 16px; height: 16px; }
 
 /* downloads (file list) */
 .doc-cover { display: block; position: relative; border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--role-border-accent-subtle); background: #fff; text-decoration: none; margin-bottom: 6px; }
@@ -381,6 +381,53 @@ h3 { font-size: var(--h5); line-height: 1.3; }
 .edition { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .edition-link { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; font-size: 14px; font-weight: 600; color: var(--role-text-accent); text-decoration: none; }
 .edition-link:hover { text-decoration: underline; }
+.edition-link svg { width: 14px; height: 14px; }
+
+/* ---------- campaign pages (National School Meals Week): landing page and yearly event page, no edition tabs ---------- */
+/* the band after the page header sits on it without a divider, like Past shows; later bands keep the usual alternation */
+.view.view--campaign > .band.band--plain:nth-child(2) > .wrap.section { border-top: 0; padding-top: 16px; }
+.view--campaign .hero .split { align-items: center; }
+.archive-more { margin: 40px 0 0; }
+
+/* downloads: consecutive groups read as one section */
+.view > .band.paragraph--downloads + .band.paragraph--downloads > .wrap.section { border-top: 0; padding-top: 0; }
+.paragraph--downloads:has(+ .paragraph--downloads) > .wrap.section { padding-bottom: 56px; }
+.dl-head { margin-bottom: 24px; }
+.dl-head h2 { font-size: 24px; }
+.dl-head .lede { margin: 10px 0 0; font-size: 15px; }
+.dl-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) { .dl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 1100px) { .dl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.dl-grid > li { display: flex; min-width: 0; }
+.dl-card { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px 12px 18px; background: #fff; border: 1px solid var(--role-border-accent-subtle); border-radius: 24px; color: var(--role-text-primary); text-decoration: none; transition: border-color .2s ease, box-shadow .2s ease; }
+.dl-card:hover { border-color: var(--role-border-accent); box-shadow: 0 8px 24px rgba(93,37,68,.08); }
+.dl-thumb { position: relative; display: block; aspect-ratio: 4 / 3; margin-bottom: 6px; border-radius: 16px; background: var(--role-bg-brand-subtle); overflow: hidden; }
+.dl-thumb img { position: absolute; inset: 10%; width: 80%; height: 80%; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(67,25,48,.14)); }
+.dl-title { padding-inline: 6px; font-family: var(--font-heading); font-weight: 800; font-size: 15px; line-height: 1.25; color: var(--role-text-brand-dark); overflow-wrap: anywhere; }
+.dl-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding-inline: 6px; font-size: 13px; color: var(--role-text-tertiary); }
+.dl-meta abbr { text-decoration: none; cursor: help; }
+.dl-go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding: 6px 6px 0; font-size: 14px; font-weight: 600; color: var(--role-text-accent); }
+.dl-go svg { width: 14px; height: 14px; transition: transform .3s ease; }
+.dl-card:hover .dl-go svg { transform: rotate(45deg); }
+@media (max-width: 599px) { .dl-card { padding: 8px 8px 14px; border-radius: 20px; } .dl-title { font-size: 14px; padding-inline: 4px; } .dl-meta, .dl-go { padding-inline: 4px; font-size: 12px; } }
+
+/* image gallery: thumbnail grid; each thumbnail opens the photo viewer (the speaker dialog, wider) */
+.gallery-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1100px) { .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.gallery-thumb { display: block; width: 100%; padding: 0; border: 0; border-radius: 24px; overflow: hidden; background: var(--role-bg-brand-subtle); cursor: zoom-in; aspect-ratio: 1; }
+.gallery-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform .4s ease; }
+.gallery-thumb:hover img { transform: scale(1.03); }
+.bio-dialog.lightbox { width: min(1100px, calc(100% - 32px)); }
+.lb-figure { margin: 0; padding: 72px 24px 0; display: grid; place-items: center; }
+.lb-img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 240px); object-fit: contain; border-radius: 16px; background: var(--role-bg-brand-subtle); }
+.lb-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px 24px 24px; }
+.lb-caption { margin: 0; min-width: 0; flex: 1 1 260px; font-size: 15px; line-height: 1.45; color: var(--role-text-secondary); }
+.lb-caption b { display: block; font-family: var(--font-heading); font-weight: 900; font-size: 18px; color: var(--role-text-brand-dark); }
+.lb-count { font-size: 14px; color: var(--role-text-tertiary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lb-nav { display: flex; align-items: center; gap: 12px; }
+@media (min-width: 700px) { .lb-figure { padding: 32px 88px 0; } .lb-img { max-height: calc(100dvh - 190px); } }
+@media (prefers-reduced-motion: reduce) { .gallery-thumb img, .dl-go svg { transition: none; } }
 
 /* speakers: person card modelled on the live site's board_committee cards */
 .speaker-group + .speaker-group { margin-top: 56px; }
@@ -572,7 +619,7 @@ button.session-speaker:hover { border-color: var(--role-border-accent); }
             <li><a href="#show">School Food Show &amp; Forum 2027 <svg><use href="#i-arrow-r"/></svg></a><div class="desc">6&ndash;7 July 2027, Birmingham</div></li>
             <li><a href="https://www.theschoolfoodpeople.co.uk/SCOTY">School Chef of the Year 2027 <svg><use href="#i-arrow-r"/></svg></a></li>
             <li><a href="https://www.theschoolfoodpeople.co.uk/grab-n-go-challenge">Grab'N'Go Challenge <svg><use href="#i-arrow-r"/></svg></a></li>
-            <li><a href="https://www.theschoolfoodpeople.co.uk/events/national-school-meals-week-2026">National School Meals Week <svg><use href="#i-arrow-r"/></svg></a></li>
+            <li><a href="#nsmw">National School Meals Week <svg><use href="#i-arrow-r"/></svg></a></li>
             <li><a href="https://www.theschoolfoodpeople.co.uk/junior-chef-year">Junior Chef of the Year <svg><use href="#i-arrow-r"/></svg></a></li>
           </ul>
         </li>
@@ -1893,6 +1940,279 @@ our range frameworks provide a fully compliant way to source all of your caterin
   </div>
 </section>
 
+
+<!-- ================= PAGE: NATIONAL SCHOOL MEALS WEEK (permanent landing page, no edition tabs) ================= -->
+<!-- A basic page (landing page) built from field_content paragraphs, at /national-school-meals-week. The yearly pages are Event nodes (see #nsmw-2026). -->
+<section class="view view--campaign" data-view="nsmw" hidden>
+  <!-- Page header (not a paragraph): title, field_subtitle, body summary -->
+  <div class="band gradient-band" style="margin-top:28px">
+    <div class="wrap hero">
+      <p class="eyebrow">Campaign</p>
+      <h1>National School Meals Week</h1>
+      <div class="prose lede"><p>Every November, schools and caterers across the UK celebrate school meals and the people who cook them.</p></div>
+    </div>
+  </div>
+
+  <!-- Paragraph: text_with_image (existing type) · fields: field_image, field_subtitle, field_title, field_text, field_paragraph_button -->
+  <div class="band band--plain paragraph paragraph--text_with_image">
+    <div class="wrap section">
+      <div class="split">
+        <img class="hero-img hero-img--short" src="img/nsmw/nsmw-2024-b.webp" alt="Supporters holding school meals at an NSMW reception, in front of a LACA banner" width="795" height="530">
+        <div>
+          <p class="eyebrow">About the week</p>
+          <h2 class="rule">A week to celebrate school food</h2>
+          <div class="prose lede" style="margin-top:22px">
+            <p>National School Meals Week raises awareness of the food that professional caterers serve in schools every day, and of the sector&rsquo;s need for more funding.</p>
+            <p>Schools run themed lunches, share their stories with #onebigshare and invite their MP or local councillors in for a meal. Anyone with an interest in school food can take part: schools, academies, caterers, suppliers, parents and pupils.</p>
+          </div>
+          <div class="btn-row" style="margin-top:24px"><a class="btn btn--outline" href="https://theschoolfoodpeoplensmw.co.uk/get-involved/">How to get involved <svg><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button) -->
+  <div class="wrap section section--cta paragraph paragraph--call_to_action">
+    <div class="cta-band">
+      <div><h2>NSMW 2026: 9 to 13 November</h2><p>120 years of school meals: five theme days, free resources and the Big Dining Room Makeover.</p></div>
+      <div class="btn-row"><a class="btn btn--white" href="#nsmw-2026">See NSMW 2026 <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+
+  <!-- Paragraph: past_editions (NEW type (proposed), as on Past shows) · fields: field_subtitle, field_title, field_editions_view, field_paragraph_button.
+       The view lists Event nodes tagged NSMW (taxonomy term on field_tags), newest first. Years from before the move (2013 to 2025) link to the old NSMW site until their photos are moved.
+       Fallback if a views reference is not wanted: a masonry_cards paragraph with one hand-made card per year. -->
+  <div class="band paragraph paragraph--past_editions">
+    <div class="wrap section">
+      <div class="section-head"><div><p class="eyebrow">Archive</p><h2 class="rule">Previous years</h2></div></div>
+      <div class="albums">
+        <div class="edition paragraph paragraph--edition_card">
+          <a class="album" href="#nsmw-2026">
+            <span class="ph-frame"><span class="ph"><img src="img/nsmw/campaign-logo.webp" alt="NSMW 2026 One Big Celebration logo" style="object-fit:contain;padding:8%" loading="lazy" width="900" height="900"></span><span class="corner"><span><svg><use href="#i-arrow"/></svg></span></span></span>
+            <h3>NSMW 2026</h3>
+            <p>9 to 13 November 2026 &middot; 120 years of school meals</p>
+          </a>
+        </div>
+        <div class="edition paragraph paragraph--edition_card">
+          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/gallery-2021/gallery/gallery-2025/">
+            <span class="ph-frame"><span class="ph"><img src="img/nsmw/nsmw-2025.webp" alt="Posters and activity sheets from the NSMW 2025 resources" loading="lazy" width="720" height="405"></span><span class="corner"><span><svg><use href="#i-arrow"/></svg></span></span></span>
+            <h3>NSMW 2025</h3>
+            <p>Gallery on the NSMW website</p>
+          </a>
+        </div>
+        <div class="edition paragraph paragraph--edition_card">
+          <a class="album" href="https://theschoolfoodpeoplensmw.co.uk/gallery-2021/gallery/gallery-2024/">
+            <span class="ph-frame"><span class="ph"><img src="img/nsmw/nsmw-2024-c.webp" alt="Pupils holding a Great School Lunch selfie frame" loading="lazy" width="795" height="530"></span><span class="corner"><span><svg><use href="#i-arrow"/></svg></span></span></span>
+            <h3>NSMW 2024</h3>
+            <p>Gallery on the NSMW website</p>
+          </a>
+        </div>
+      </div>
+      <div class="btn-row archive-more"><a class="btn btn--outline" href="https://theschoolfoodpeoplensmw.co.uk/gallery-2021/gallery/">Galleries from 2013 to 2025 <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+
+  <!-- Paragraph: faq (existing type) · fields: field_title, field_faq_item (faq_item) -->
+  <div class="band band--plain paragraph paragraph--faq">
+    <div class="wrap section">
+      <div class="center-head faq-head"><h2 class="rule">FAQ</h2></div>
+      <div class="faq">
+        <details class="paragraph paragraph--faq_item"><summary>What is National School Meals Week?<span class="pm" aria-hidden="true"></span></summary><div class="ans">A campaign to raise awareness of the school food that professional caterers serve every day in schools across England and Wales.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>Who can get involved?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Anyone with an interest in school food: schools, academies, caterers, suppliers to the industry, parents and pupils. Schools from outside the UK are welcome too.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>What resources can I use?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Posters, stickers, activity sheets, logos, email footers, social media posts, letter templates and press releases, free to download. Most are in English and Welsh, and many can be used all year. <a href="#nsmw-2026">See the 2026 resources</a>.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>I can&rsquo;t print the resources. Can you help?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We can print and post them for a small admin, print and postage charge. For a large number of schools we can also plan the event and send everything directly to each school. Call 0333 005 0226.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>Do I need to be a member of The School Food People?<span class="pm" aria-hidden="true"></span></summary><div class="ans">No. Membership gives you access to more resources and benefits, but anyone can take part in the week.</div></details>
+        <details class="paragraph paragraph--faq_item"><summary>We are a supplier. Can we take part?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. Call 0333 005 0226 to hear about the packages available.</div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paragraph: icon_cards (existing type) · fields: field_subtitle, field_title, field_icon_cards (icon_card: field_icon, field_title, field_text, link).
+       A link per card is needed here; the live icon_card showed no link field, so add one (or use buttons). These point to the old NSMW site until the pages move. -->
+  <div class="band paragraph paragraph--icon_cards">
+    <div class="wrap section">
+      <div class="center-head">
+        <p class="eyebrow">More about NSMW</p>
+        <h2 class="rule">Plan your week</h2>
+      </div>
+      <div class="features">
+        <div class="feature paragraph paragraph--icon_card">
+          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
+          <h3>Get involved</h3>
+          <p>What caterers, schools, parents, pupils and suppliers can do during the week.</p>
+          <a class="edition-link" href="https://theschoolfoodpeoplensmw.co.uk/get-involved/" style="margin-top:12px">Get involved <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="feature paragraph paragraph--icon_card">
+          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-school"/></svg></div>
+          <h3>Zones</h3>
+          <p>Separate pages for pupils, parents, and caterers and schools.</p>
+          <a class="edition-link" href="https://theschoolfoodpeoplensmw.co.uk/zones/" style="margin-top:12px">Visit the zones <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="feature paragraph paragraph--icon_card">
+          <div class="feature-tile"><svg aria-hidden="true"><use href="#i-images"/></svg></div>
+          <h3>Resource library</h3>
+          <p>Theme days, recipe books and posters from past years, many of them usable all year round.</p>
+          <a class="edition-link" href="https://theschoolfoodpeoplensmw.co.uk/resources/" style="margin-top:12px">Browse resources <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE: NSMW 2026 (Event node with paragraphs, no edition tabs) ================= -->
+<!-- The existing Event node /events/national-school-meals-week-2026: title, body, field_start_date, field_end_date, field_images, field_attachment.
+     Proposal: add the existing paragraphs field (field_content) to the Event type. The downloads paragraphs below replace the plain field_attachment list. -->
+<section class="view view--campaign" data-view="nsmw-2026" hidden>
+  <!-- Event node fields (not a paragraph): title, field_start_date, field_end_date, field_images, body summary -->
+  <div class="band gradient-band" style="margin-top:28px">
+    <div class="wrap hero">
+      <div class="split">
+        <div>
+          <a class="back-link" href="#nsmw"><svg aria-hidden="true"><use href="#i-left"/></svg>National School Meals Week</a>
+          <p class="eyebrow">Event</p>
+          <h1>National School Meals Week 2026</h1>
+          <ul class="meta-line">
+            <li><svg><use href="#i-cal"/></svg>Monday 9 to Friday 13 November 2026</li>
+            <li><svg><use href="#i-pin"/></svg>In schools across the UK</li>
+          </ul>
+          <div class="prose lede"><p>One Big Celebration: 120 years of school meals, with a theme for each day of the week.</p></div>
+        </div>
+        <div class="logo-panel"><img src="img/nsmw/campaign-logo.webp" alt="National School Meals Week 2026 One Big Celebration logo" width="900" height="900" style="width:min(100%, 320px)"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event node body field (formatted text, not a paragraph) -->
+  <div class="band band--plain">
+    <div class="wrap section">
+      <div class="split" style="align-items:start">
+        <div>
+          <p class="eyebrow">What&rsquo;s in store</p>
+          <h2 class="rule">120 years of school meals</h2>
+          <div class="prose lede" style="margin-top:22px">
+            <p>School lunches have supported children&rsquo;s education since the Education (Provision of Meals) Act 1906. For 2026 we asked schools and caterers to create their own week of celebrations and special events, with free resources for each theme day.</p>
+            <p>The School Food People planned to work with the regions to showcase schools each day, show how school meals have changed, and compare popular recipes from the past with a modern school lunch.</p>
+            <p>Schools that ran a week of events could enter the Big Dining Room Makeover to win &pound;1,200 towards refreshing their dining room. Stories were shared with #onebigshare, #NSMW26 and #nationalschoolmealsweek.</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3><svg aria-hidden="true"><use href="#i-cal"/></svg>Theme days</h3>
+          <div>
+            <div class="time-row"><b>Launch day</b><span>Monday 9 November</span></div>
+            <div class="time-row"><b>Bygone Days: 120 years of school meals</b><span>Tuesday 10 November</span></div>
+            <div class="time-row"><b>The Great Roastathon</b><span>Wednesday 11 November</span></div>
+            <div class="time-row"><b>Earth Day</b><span>Thursday 12 November</span></div>
+            <div class="time-row"><b>VIP Day</b><span>Friday 13 November</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional), field_title, field_text (optional), field_items (download_item: field_media_document, field_thumbnail (optional; image files make their own), field_title, field_language) -->
+  <div class="band band--plain paragraph paragraph--downloads">
+    <div class="wrap section">
+      <div class="dl-head"><p class="eyebrow">Free resources</p><h2>Campaign posters and logos</h2><p class="lede">Posters, the selfie frame, an email signature and the campaign logos in English and Welsh.</p></div>
+      <ul class="dl-grid">
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2025/09/NSMW-2026-Launch-Poster-A4P2pp.pdf" aria-label="Download NSMW 2026 Launch Poster A4, English, PDF, 674.88 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Launch Poster A4</span><span class="dl-meta"><span>PDF, 674.88 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Get-Involved-Poster-A4P.pdf" aria-label="Download NSMW 2026 Get Involved Poster A4, English, PDF, 287.31 KB"><span class="dl-thumb"><img src="img/nsmw/dl-get-involved-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Get Involved Poster A4</span><span class="dl-meta"><span>PDF, 287.31 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Logo-Campaign.jpg" aria-label="Download NSMW 2026 Campaign Logo, English, JPG, 358.76 KB"><span class="dl-thumb"><img src="img/nsmw/dl-campaign-logo-en.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Campaign Logo</span><span class="dl-meta"><span>JPG, 358.76 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/10/NSMW-2026-Logo-Cymru-NEW.png" aria-label="Download NSMW 2026 Campaign Logo, Welsh, PNG, 1.40 MB"><span class="dl-thumb"><img src="img/nsmw/dl-campaign-logo-cy.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">NSMW 2026 Campaign Logo</span><span class="dl-meta"><span>PNG, 1.40 MB</span><abbr class="chip chip--soft" title="Welsh">CY</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Logo-TSFP_NSMW.jpg" aria-label="Download The School Food People NSMW 2026 Logo, English, JPG, 136.52 KB"><span class="dl-thumb"><img src="img/nsmw/dl-tsfp-logo-en.webp" alt="" width="480" height="393" loading="lazy"></span><span class="dl-title">The School Food People NSMW 2026 Logo</span><span class="dl-meta"><span>JPG, 136.52 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/10/NSMW-2026-Logo-TSFP_NSMW-Cymru.png" aria-label="Download The School Food People NSMW 2026 Logo, Welsh, PNG, 76.01 KB"><span class="dl-thumb"><img src="img/nsmw/dl-tsfp-logo-cy.webp" alt="" width="480" height="393" loading="lazy"></span><span class="dl-title">The School Food People NSMW 2026 Logo</span><span class="dl-meta"><span>PNG, 76.01 KB</span><abbr class="chip chip--soft" title="Welsh">CY</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Selfie-Frame-A2L.pdf" aria-label="Download NSMW 2026 Selfie Frame A2, English, PDF, 1.40 MB"><span class="dl-thumb"><img src="img/nsmw/dl-selfie-frame.webp" alt="" width="480" height="339" loading="lazy"></span><span class="dl-title">NSMW 2026 Selfie Frame A2</span><span class="dl-meta"><span>PDF, 1.40 MB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Email-Footer.jpg" aria-label="Download NSMW 2026 Email Signature, English, JPG, 190.06 KB"><span class="dl-thumb"><img src="img/nsmw/dl-email-signature.webp" alt="" width="480" height="168" loading="lazy"></span><span class="dl-title">NSMW 2026 Email Signature</span><span class="dl-meta"><span>JPG, 190.06 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional), field_title, field_text (optional), field_items (download_item: field_media_document, field_thumbnail (optional; image files make their own), field_title, field_language) -->
+  <div class="band band--plain paragraph paragraph--downloads">
+    <div class="wrap section">
+      <div class="dl-head"><h2>Launch Day</h2></div>
+      <ul class="dl-grid">
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-LaunchDay-Competition-Poster.pdf" aria-label="Download Launch Day Competition Poster, English, PDF, 286.85 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-competition-poster.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Launch Day Competition Poster</span><span class="dl-meta"><span>PDF, 286.85 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-LaunchDay-Graphic.jpg" aria-label="Download Launch Day Graphic, English, JPG, 71.74 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-graphic.webp" alt="" width="480" height="95" loading="lazy"></span><span class="dl-title">Launch Day Graphic</span><span class="dl-meta"><span>JPG, 71.74 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/Launch-day-open-belly.docx" aria-label="Download Launch Day Open Belly Poster, English, DOCX, 280.58 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Launch Day Open Belly Poster</span><span class="dl-meta"><span>DOCX, 280.58 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-LaunchDay-Social-Media.jpg" aria-label="Download Launch Day Social Post, English, JPG, 972.65 KB"><span class="dl-thumb"><img src="img/nsmw/dl-launch-day-social.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Launch Day Social Post</span><span class="dl-meta"><span>JPG, 972.65 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional), field_title, field_text (optional), field_items (download_item: field_media_document, field_thumbnail (optional; image files make their own), field_title, field_language) -->
+  <div class="band band--plain paragraph paragraph--downloads">
+    <div class="wrap section">
+      <div class="dl-head"><h2>The Great Roastathon</h2></div>
+      <ul class="dl-grid">
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-ActivitySheet.pdf" aria-label="Download Roastathon Activity Sheet, English, PDF, 748.41 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-activity-sheet.webp" alt="" width="480" height="339" loading="lazy"></span><span class="dl-title">Roastathon Activity Sheet</span><span class="dl-meta"><span>PDF, 748.41 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-Promo-Poster.pdf" aria-label="Download Roastathon Promo Poster, English, PDF, 256.55 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-promo-poster.webp" alt="" width="340" height="480" loading="lazy"></span><span class="dl-title">Roastathon Promo Poster</span><span class="dl-meta"><span>PDF, 256.55 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/Roastathon-open-belly.docx" aria-label="Download Roastathon Open Belly Poster, English, DOCX, 137.07 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-open-belly.webp" alt="" width="339" height="480" loading="lazy"></span><span class="dl-title">Roastathon Open Belly Poster</span><span class="dl-meta"><span>DOCX, 137.07 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-Social-Media.jpg" aria-label="Download Roastathon Social Media Post, English, JPG, 167.71 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-social.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Roastathon Social Media Post</span><span class="dl-meta"><span>JPG, 167.71 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-Theme1-Roastathon-Sticker.jpg" aria-label="Download Roastathon Sticker, English, JPG, 81.11 KB"><span class="dl-thumb"><img src="img/nsmw/dl-roastathon-sticker.webp" alt="" width="473" height="473" loading="lazy"></span><span class="dl-title">Roastathon Sticker</span><span class="dl-meta"><span>JPG, 81.11 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Paragraph: downloads (NEW type (proposed)) · fields: field_subtitle (optional), field_title, field_text (optional), field_items (download_item: field_media_document, field_thumbnail (optional; image files make their own), field_title, field_language) -->
+  <div class="band band--plain paragraph paragraph--downloads">
+    <div class="wrap section">
+      <div class="dl-head"><h2>Earth Day</h2></div>
+      <ul class="dl-grid">
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-EarthDay-Social-Media.jpg" aria-label="Download Earth Day Social Post, English, JPG, 194.85 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earth-day-social.webp" alt="" width="480" height="480" loading="lazy"></span><span class="dl-title">Earth Day Social Post</span><span class="dl-meta"><span>JPG, 194.85 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="paragraph paragraph--download_item"><a class="dl-card" href="https://theschoolfoodpeoplensmw.co.uk/wp-content/uploads/2026/09/NSMW-2026-EarthDay-Sticker.png" aria-label="Download Earth Day Sticker, English, PNG, 227.06 KB"><span class="dl-thumb"><img src="img/nsmw/dl-earth-day-sticker.webp" alt="" width="472" height="472" loading="lazy"></span><span class="dl-title">Earth Day Sticker</span><span class="dl-meta"><span>PNG, 227.06 KB</span><abbr class="chip chip--soft" title="English">EN</abbr></span><span class="dl-go">Download <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+  <!-- Paragraph: call_to_action (existing type) · fields: field_title, field_text, field_buttons (button). The button could link to a competition node instead. -->
+  <div class="wrap section section--cta paragraph paragraph--call_to_action">
+    <div class="cta-band">
+      <div><h2>The Big Dining Room Makeover</h2><p>One school in England or Wales wins &pound;1,200 of design and print to refresh its dining counter. Entries closed on Friday 27 November 2026, and the winner is due to be announced in early December.</p></div>
+      <div class="btn-row"><a class="btn btn--white" href="https://theschoolfoodpeoplensmw.co.uk/the-big-dining-room-makeover/">Competition details <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+
+  <!-- Paragraph: image_gallery (NEW type (proposed)) · fields: field_subtitle, field_title, field_text, field_paragraph_button, field_images (media, multiple; each image's alt text and caption come from the media item).
+       Thumbnails open a photo viewer (native dialog) with previous and next buttons, arrow keys and Esc. -->
+  <div class="band paragraph paragraph--image_gallery">
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">NSMW 120 Gallery</p>
+          <h2 class="rule">120 years, 120 people</h2>
+          <p class="lede" style="margin:22px 0 0">People across the sector nominated colleagues who make a difference to school food every day. Here are 12 of them.</p>
+        </div>
+        <a class="btn btn--outline" href="https://theschoolfoodpeoplensmw.co.uk/nsmw-120-gallery/">See everyone nominated <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="gallery-grid">
+        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-sara-higgins.webp" data-w="1200" data-h="1600" data-caption="Sara Higgins, Head of Kitchen, Eastern Education Group"><img src="img/nsmw/gallery-sara-higgins-thumb.webp" alt="Sara Higgins and two kitchen colleagues wearing reindeer antler headbands" width="600" height="800" loading="lazy"></button></li>
+        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-clare-carr-duff.webp" data-w="900" data-h="968" data-caption="Clare Carr-Duff, Kitchen Auditor, Bolton Council"><img src="img/nsmw/gallery-clare-carr-duff-thumb.webp" alt="Portrait of Clare Carr-Duff" width="600" height="645" loading="lazy"></button></li>
+        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-tracey.webp" data-w="1020" data-h="1360" data-caption="Tracey, Kitchen Manager, The Big Fresh Catering Company"><img src="img/nsmw/gallery-tracey-thumb.webp" alt="Tracey waving in a dining hall decorated for Christmas" width="600" height="800" loading="lazy"></button></li>
+        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-lorraine-white.webp" data-w="1020" data-h="765" data-caption="Lorraine White, Catering Supervisor, Impact Food Group"><img src="img/nsmw/gallery-lorraine-white-thumb.webp" alt="Lorraine White behind a counter laid out with cakes and pastries" width="600" height="450" loading="lazy"></button></li>
+        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-duygu-dee-karakus.webp" data-w="836" data-h="1200" data-caption="Duygu Dee Karakus, School Chef, Big Fresh Catering"><img src="img/nsmw/gallery-duygu-dee-karakus-thumb.webp" alt="Portrait of Duygu Dee Karakus in chef&rsquo;s whites" width="600" height="861" loading="lazy"></button></li>
+        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-victoria-howe.webp" data-w="1140" data-h="1314" data-caption="Victoria Howe, Founder and Director, The Farm Kitchen"><img src="img/nsmw/gallery-victoria-howe-thumb.webp" alt="Victoria Howe smiling at her desk" width="600" height="692" loading="lazy"></button></li>
+        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-nikita-baldwin.webp" data-w="900" data-h="1600" data-caption="Nikita Baldwin, Kitchen Manager, The Pantry"><img src="img/nsmw/gallery-nikita-baldwin-thumb.webp" alt="Nikita Baldwin in a chef&rsquo;s hat and jacket in a school kitchen" width="600" height="1067" loading="lazy"></button></li>
+        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-ian-morgan.webp" data-w="900" data-h="1197" data-caption="Ian Morgan, Partnership Development Chef, Impact Food Group"><img src="img/nsmw/gallery-ian-morgan-thumb.webp" alt="Ian Morgan taking a selfie in a school kitchen" width="600" height="798" loading="lazy"></button></li>
+        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-barry-dovell.webp" data-w="1080" data-h="1440" data-caption="Barry Dovell, Catering Manager, Local Food Links"><img src="img/nsmw/gallery-barry-dovell-thumb.webp" alt="Barry Dovell sitting at a laptop" width="600" height="800" loading="lazy"></button></li>
+        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-erin-ward.webp" data-w="1080" data-h="712" data-caption="Erin Ward, Chef Manager, Impact Food Group"><img src="img/nsmw/gallery-erin-ward-thumb.webp" alt="Erin Ward with two colleagues at the LACA Awards for Excellence" width="600" height="396" loading="lazy"></button></li>
+        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-fong-pheah.webp" data-w="1080" data-h="1395" data-caption="Fong Pheah, Sous Chef, Aspens Services"><img src="img/nsmw/gallery-fong-pheah-thumb.webp" alt="Fong Pheah in a chef&rsquo;s jacket and Santa hat" width="600" height="775" loading="lazy"></button></li>
+        <li><button type="button" class="gallery-thumb" data-full="img/nsmw/gallery-moises-catalan.webp" data-w="1065" data-h="1600" data-caption="Moises Catalan, Executive Chef, Olive Dining"><img src="img/nsmw/gallery-moises-catalan-thumb.webp" alt="Moises Catalan holding a tray of food" width="600" height="902" loading="lazy"></button></li>
+      </ul>
+    </div>
+    <dialog class="bio-dialog lightbox" aria-label="Photo viewer">
+      <button type="button" class="bio-close" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <figure class="lb-figure"><img class="lb-img" src="data:," alt=""></figure>
+      <div class="lb-bar">
+        <p class="lb-caption"></p>
+        <div class="lb-nav">
+          <span class="lb-count" aria-live="polite"></span>
+          <button type="button" data-step="-1" aria-label="Previous photo"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next photo"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+</section>
+
 </main>
 
 <dialog class="bio-dialog" id="bio-dialog" aria-labelledby="bio-title">
@@ -2092,7 +2412,7 @@ our range frameworks provide a fully compliant way to source all of your caterin
   }
 
   var REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var REVEAL_GRIDS = ".features, .albums, .stats, .cards-2, .cards-3, .info-grid, .ex-cards";
+  var REVEAL_GRIDS = ".features, .albums, .stats, .cards-2, .cards-3, .info-grid, .ex-cards, .dl-grid, .gallery-grid";
   var REVEAL_STAGGER_MAX = 5;
 
   function playViewIn(view) {
@@ -2155,7 +2475,7 @@ our range frameworks provide a fully compliant way to source all of your caterin
     });
     closeMenu();
     if (lastView && lastView !== target.view) playViewIn(document.querySelector('.view[data-view="' + target.view + '"]'));
-    var sameEdition = lastView && editionOf(lastView) === edition;
+    var sameEdition = lastView && edition && editionOf(lastView) === edition; // pages outside an edition always start at the top
     var stayOnTabs = !target.anchor && sameEdition && lastView !== target.view;
     lastView = target.view;
     if (stayOnTabs) return; // switching tabs within one edition keeps the current scroll position
@@ -2255,6 +2575,49 @@ our range frameworks provide a fully compliant way to source all of your caterin
     });
   });
 
+
+  // image gallery photo viewer: one per gallery paragraph
+  document.querySelectorAll(".paragraph--image_gallery").forEach(function (gallery) {
+    var dialog = gallery.querySelector(".lightbox");
+    var thumbs = Array.prototype.slice.call(gallery.querySelectorAll(".gallery-thumb"));
+    var img = dialog.querySelector(".lb-img");
+    var caption = dialog.querySelector(".lb-caption");
+    var count = dialog.querySelector(".lb-count");
+    var current = 0;
+    var opener = null;
+    function show(i) {
+      current = (i + thumbs.length) % thumbs.length;
+      var thumb = thumbs[current];
+      var parts = thumb.dataset.caption.split(", ");
+      img.src = thumb.dataset.full;
+      img.width = Number(thumb.dataset.w);
+      img.height = Number(thumb.dataset.h);
+      img.alt = thumb.querySelector("img").alt;
+      var name = document.createElement("b");
+      name.textContent = parts.shift();
+      caption.replaceChildren(name, document.createTextNode(parts.join(", ")));
+      count.textContent = (current + 1) + " of " + thumbs.length;
+    }
+    thumbs.forEach(function (thumb, i) {
+      thumb.addEventListener("click", function () {
+        opener = thumb;
+        show(i);
+        dialog.showModal();
+      });
+    });
+    dialog.querySelectorAll("[data-step]").forEach(function (btn) {
+      btn.addEventListener("click", function () { show(current + Number(btn.dataset.step)); });
+    });
+    dialog.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+    });
+    dialog.addEventListener("click", function (e) {
+      if (e.target.closest("[data-close]") || e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", function () { if (opener) opener.focus(); });
+    window.addEventListener("hashchange", function () { if (dialog.open) dialog.close(); });
+  });
 
   window.addEventListener("hashchange", render);
   render();
